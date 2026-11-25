@@ -101,7 +101,7 @@
             <span class="table-sub"><strong data-bulk-count>0</strong> seleccionado(s)</span>
             <button class="btn secondary" type="submit" formaction="{{ route('students.export') }}" formmethod="GET" data-bulk-submit disabled>Exportar selección</button>
             <button class="btn secondary" type="submit" name="action" value="reminder" data-bulk-submit disabled
-                    data-confirm-title="Enviar recordatorio de pago" data-confirm-ok="Enviar" data-confirm="Se enviará por correo, al alumno y a sus representantes, el recordatorio de cada cuota vencida o que vence en los próximos 7 días.">Enviar recordatorio de pago</button>
+                    data-confirm-title="Enviar recordatorio de pago" data-confirm-ok="Enviar" data-confirm="Se enviará un correo al alumno y otro a cada representante, con todas sus cuotas vencidas o que vencen en los próximos 7 días.">Enviar recordatorio de pago</button>
             <span class="students-bulk-historical">
                 <select name="historical_status" aria-label="Estado al pasar a histórico">
                     <option value="inactive">Inactivo</option>

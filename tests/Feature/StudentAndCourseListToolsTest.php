@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ChargeDueReminderMail;
+use App\Mail\PaymentReminderMail;
 use App\Models\AcademicLevel;
 use App\Models\Campus;
 use App\Models\CampusProgramPrice;
@@ -124,16 +124,16 @@ class StudentAndCourseListToolsTest extends TestCase
         $charge($beto, '2026-11-05'); // Beto no tiene correo
 
         $this->actingAs($this->admin)->post(route('students.bulk'), ['ids' => [$ana->id, $beto->id], 'action' => 'reminder'])
-            ->assertSessionHas('success', '2 recordatorio(s) de pago enviado(s).')->assertSessionHas('info');
+            ->assertSessionHas('success', '1 correo(s) de recordatorio en camino, uno por destinatario.')->assertSessionHas('info');
 
-        Mail::assertQueued(ChargeDueReminderMail::class, 2);
-        Mail::assertQueued(ChargeDueReminderMail::class, fn (ChargeDueReminderMail $mail) => $mail->charge->is($overdue) && $mail->reminderType === 'overdue' && $mail->hasTo('marta@example.test'));
-        Mail::assertQueued(ChargeDueReminderMail::class, fn (ChargeDueReminderMail $mail) => $mail->charge->is($soon) && $mail->reminderType === 'upcoming');
+        // #543: un solo correo con las dos cuotas.
+        Mail::assertQueued(PaymentReminderMail::class, 1);
+        Mail::assertQueued(PaymentReminderMail::class, fn (PaymentReminderMail $mail) => $mail->chargeIds === [$overdue->id, $soon->id] && $mail->hasTo('marta@example.test'));
 
         // El mismo día no se repite.
         $this->actingAs($this->admin)->post(route('students.bulk'), ['ids' => [$ana->id], 'action' => 'reminder'])
-            ->assertSessionHas('success', '0 recordatorio(s) de pago enviado(s).');
-        Mail::assertQueued(ChargeDueReminderMail::class, 2);
+            ->assertSessionHas('success', '0 correo(s) de recordatorio en camino, uno por destinatario.');
+        Mail::assertQueued(PaymentReminderMail::class, 1);
     }
 
     public function test_courses_filter_by_teacher_period_program_and_ending_soon(): void

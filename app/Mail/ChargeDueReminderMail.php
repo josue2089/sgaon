@@ -6,15 +6,16 @@ use App\Models\Charge;
 use App\Services\Bcv\ExchangeRateService;
 use App\Support\FinanceReconcile;
 use App\Support\MoneyFormat;
-use App\Support\PaymentCurrencyConverter;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 
+/**
+ * Recordatorio por cuota, reemplazado por PaymentReminderMail (#543). Se conserva para los correos que ya
+ * estaban en cola o en failed_jobs: el trabajo guardado necesita la clase para leerse.
+ */
 class ChargeDueReminderMail extends QueuedMailable
 {
-    public function __construct(public Charge $charge, public string $reminderType = 'upcoming')
-    {
-    }
+    public function __construct(public Charge $charge, public string $reminderType = 'upcoming') {}
 
     public function envelope(): Envelope
     {
