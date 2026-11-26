@@ -1,15 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Profesores</h1>
-        <p class="page-subtitle">Gestiona tu equipo docente</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header title="Profesores" subtitle="Gestiona tu equipo docente">
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('teachers.calendar') }}">Calendario docente</a>
         <a class="btn" href="{{ route('teachers.create') }}">Nuevo Profesor</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <div class="metric-grid metric-grid-4">

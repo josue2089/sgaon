@@ -1,16 +1,13 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">{{ $program->name }}</h1>
-        <p class="page-subtitle">Gestiona niveles editables y plantillas por clase del programa.</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header subtitle="Gestiona niveles editables y plantillas por clase del programa.">
+    <x-slot:title>{{ $program->name }}</x-slot:title>
+    <x-slot:actions>
         <a class="btn" href="{{ route('program-levels.create', $program) }}">Nuevo nivel</a>
         <a class="btn secondary" href="{{ route('programs.edit', $program) }}">Editar programa</a>
         <a class="btn secondary" href="{{ route('programs.index') }}">Volver</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="detail-grid">
     <div class="card">

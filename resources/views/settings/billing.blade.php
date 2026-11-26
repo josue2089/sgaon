@@ -1,12 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">💰 Tarifa mensual</h1>
-        <p class="page-subtitle">Tarifa base usada por el reporte de <strong>Proyección por sede</strong>. No modifica cargos ya emitidos.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('reports.campus-projection') }}">Ver reporte</a>
-</div>
+<x-ui.page-header title="💰 Tarifa mensual">
+    <x-slot:subtitle>Tarifa base usada por el reporte de <strong>Proyección por sede</strong>. No modifica cargos ya emitidos.</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('reports.campus-projection') }}">Ver reporte</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <div class="card">

@@ -1,11 +1,9 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Evaluaciones · {{ $course->name }}</h1>
-        <p class="page-subtitle">{{ $course->teacher?->full_name ? 'Profesor: '.$course->teacher->full_name : '' }}</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header>
+    <x-slot:title>Evaluaciones · {{ $course->name }}</x-slot:title>
+    <x-slot:subtitle>{{ $course->teacher?->full_name ? 'Profesor: '.$course->teacher->full_name : '' }}</x-slot:subtitle>
+    <x-slot:actions>
         @if(auth()->user()?->role === 'admin')
             <a class="btn secondary" href="{{ route('courses.show', $course) }}">Volver al curso</a>
         @else
@@ -15,8 +13,8 @@
             <a class="btn secondary" href="{{ route('courses.observations.edit', $course) }}">Observaciones del docente</a>
         @endif
         <a class="btn" href="{{ route('courses.grades.create', $course) }}">Nueva evaluación</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="card">
     @forelse($sets as $set)

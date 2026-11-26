@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Escalas</h1>
-        <p class="page-subtitle">Progresión general de niveles y recordatorios automáticos</p>
-    </div>
-    <a class="btn" href="{{ route('course-levels.create') }}">Nueva escala</a>
-</div>
+<x-ui.page-header title="Escalas" subtitle="Progresión general de niveles y recordatorios automáticos">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('course-levels.create') }}">Nueva escala</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <form method="GET" action="{{ route('course-levels.index') }}" class="card">

@@ -1,19 +1,14 @@
 @php use App\Support\MoneyFormat; @endphp
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">💰 Proyección de mensualidades por sede</h1>
-        <p class="page-subtitle">
-            Tarifa vigente: <strong>{{ MoneyFormat::usd($fee) }}</strong> por inscripción activa · mes.
-            Basado en inscripciones activas al {{ $generatedAt->locale('es')->isoFormat('D [de] MMMM YYYY, HH:mm') }}.
-        </p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header title="💰 Proyección de mensualidades por sede">
+    <x-slot:subtitle>Tarifa vigente: <strong>{{ MoneyFormat::usd($fee) }}</strong> por inscripción activa · mes.
+            Basado en inscripciones activas al {{ $generatedAt->locale('es')->isoFormat('D [de] MMMM YYYY, HH:mm') }}.</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('settings.billing.edit') }}">Editar tarifa</a>
         <a class="btn secondary" href="{{ route('reports.campus-projection', ['export' => 'csv']) }}">Exportar CSV</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.reports-tabs')
 
 <div class="metric-grid" style="grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:1rem;">

@@ -1,12 +1,7 @@
 @extends('layouts.app')
 @section('content')
 {{-- Auditoría legible y filtrable. #451 --}}
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Auditoría</h1>
-        <p class="page-subtitle">Quién hizo qué y cuándo, con los datos que cambiaron.</p>
-    </div>
-</div>
+<x-ui.page-header title="Auditoría" subtitle="Quién hizo qué y cuándo, con los datos que cambiaron." />
 @include('partials.layout.reports-tabs')
 
 <form method="GET" action="{{ route('reports.audit') }}" class="card">

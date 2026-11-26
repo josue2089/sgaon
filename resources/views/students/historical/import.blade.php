@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Importar alumnos históricos</h1>
-        <p class="page-subtitle">Formato ancho (Picacho/Cascada) o ledger 13-16</p>
-    </div>
-    <a class="btn secondary" href="{{ route('students.historical.index') }}">Volver a históricos</a>
-</div>
+<x-ui.page-header title="Importar alumnos históricos" subtitle="Formato ancho (Picacho/Cascada) o ledger 13-16">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('students.historical.index') }}">Volver a históricos</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if(session('error'))
     <div class="card mb-4 text-[#b91c1c]">{{ session('error') }}</div>

@@ -1,14 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Registrar clase recuperativa</h1>
-        <p class="page-subtitle">{{ $student->full_name }} · La clase queda reservada con el profesor, la fecha y el horario indicados.</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header title="Registrar clase recuperativa">
+    <x-slot:subtitle>{{ $student->full_name }} · La clase queda reservada con el profesor, la fecha y el horario indicados.</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('students.show', $student) }}">Volver al alumno</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if($errors->any())
     <div class="flash err">{{ $errors->first() }}</div>

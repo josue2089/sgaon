@@ -16,20 +16,15 @@
     $exportBase = request()->query();
     $exportLink = fn (string $report, string $format) => route('finance.summary', array_merge($exportBase, ['export' => "{$report}_{$format}"]));
 @endphp
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Resumen financiero</h1>
-        <p class="page-subtitle">
-            Facturación, cobranza y proyección por fechas
+<x-ui.page-header title="Resumen financiero">
+    <x-slot:subtitle>Facturación, cobranza y proyección por fechas
             @if($vesRate > 0)
                 · Tasa BCV {{ $currency }}: Bs {{ MoneyFormat::rate($vesRate) }}
-            @endif
-        </p>
-    </div>
-    <div class="form-actions">
+            @endif</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('finance.index') }}">Volver a financiero</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.reports-tabs')
 
 <form class="fi-filter-bar card" method="GET" action="{{ route('finance.summary') }}">

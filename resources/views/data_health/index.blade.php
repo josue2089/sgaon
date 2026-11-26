@@ -1,12 +1,7 @@
 @php use App\Support\MoneyFormat; use App\Support\StatusLabel; @endphp
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Salud de datos</h1>
-        <p class="page-subtitle">Verificaciones de solo lectura. Nada de esta página cambia datos, salvo el botón de recalcular.</p>
-    </div>
-</div>
+<x-ui.page-header title="Salud de datos" subtitle="Verificaciones de solo lectura. Nada de esta página cambia datos, salvo el botón de recalcular." />
 @include('partials.layout.config-tabs')
 
 <div class="soft-kpi-grid soft-kpi-grid-4">

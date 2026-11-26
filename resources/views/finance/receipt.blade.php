@@ -1,11 +1,8 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Recibo {{ $receipt->receipt_number }}</h1>
-        <p class="page-subtitle">Detalle exacto de cargos aplicados por este pago</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header subtitle="Detalle exacto de cargos aplicados por este pago">
+    <x-slot:title>Recibo {{ $receipt->receipt_number }}</x-slot:title>
+    <x-slot:actions>
         <button class="btn secondary" type="button" data-print>Imprimir</button>
         <a class="btn secondary" href="{{ route('finance.receipts.pdf', $receipt) }}">Exportar PDF</a>
         @unless($payment->voided_at)
@@ -27,8 +24,8 @@
         <a class="btn secondary" href="{{ route('finance.students.history', $payment->student) }}">Historial del alumno</a>
         @include('partials.finance.void-payment', ['payment' => $payment])
         <a class="btn secondary" href="{{ route('finance.index') }}">Volver</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if($payment->voided_at)
     <div class="flash warn">

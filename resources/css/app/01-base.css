@@ -726,6 +726,11 @@ h5 {
     margin: 0.3rem 0 0;
 }
 
+/* Acciones del encabezado: alineadas con el título (sin el margen de los formularios). #559 */
+.module-head > .form-actions {
+    margin-top: 0;
+}
+
 .metric-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

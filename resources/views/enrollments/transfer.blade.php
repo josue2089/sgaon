@@ -1,12 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Cambiar de curso</h1>
-        <p class="page-subtitle">{{ $enrollment->student?->full_name }} · hoy en {{ $enrollment->group?->course?->name ?? $enrollment->group?->name }}</p>
-    </div>
-    <a class="btn secondary" href="{{ route('students.show', $enrollment->student_id) }}#academico">Volver a la ficha</a>
-</div>
+<x-ui.page-header title="Cambiar de curso">
+    <x-slot:subtitle>{{ $enrollment->student?->full_name }} · hoy en {{ $enrollment->group?->course?->name ?? $enrollment->group?->name }}</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('students.show', $enrollment->student_id) }}#academico">Volver a la ficha</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="POST" action="{{ route('enrollments.transfer', $enrollment) }}" class="card stack-sm" data-guard-submit>
     @csrf

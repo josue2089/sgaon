@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Nuevo nivel</h1>
-        <p class="page-subtitle">Configura niveles académicos disponibles por campus</p>
-    </div>
-</div>
+<x-ui.page-header title="Nuevo nivel" subtitle="Configura niveles académicos disponibles por campus" />
 <div class="card">
     <form method="POST" action="{{ route('academic-levels.store') }}">
         @csrf

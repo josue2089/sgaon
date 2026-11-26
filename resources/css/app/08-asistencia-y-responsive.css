@@ -303,3 +303,30 @@ fieldset {
         width: 100%;
     }
 }
+
+/* #559: en el teléfono, las columnas de las fichas (curso, profesor, alumno) y los encabezados de
+   sección se encogen y bajan de línea en lugar de ensanchar la página. */
+.detail-grid > *,
+.summary-grid > * {
+    min-width: 0;
+}
+
+.student-panel.is-active {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+    .detail-grid,
+    .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-head,
+    .student-picker-summary {
+        flex-wrap: wrap;
+    }
+
+    .section-title {
+        overflow-wrap: anywhere;
+    }
+}

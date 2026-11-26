@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Totales por sede 🏫</h1>
-        <p class="page-subtitle">Alumnos, grupos y docentes por cada sucursal</p>
-    </div>
-    <a class="btn secondary" href="{{ route('reports.campus-totals', ['export' => 'csv']) }}">Exportar CSV</a>
-</div>
+<x-ui.page-header title="Totales por sede 🏫" subtitle="Alumnos, grupos y docentes por cada sucursal">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('reports.campus-totals', ['export' => 'csv']) }}">Exportar CSV</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.reports-tabs')
 
 <div class="card table-card">

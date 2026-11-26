@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Renovación de niveles</h1>
-        <p class="page-subtitle">Seguimiento de recordatorios enviados para reinscripción al siguiente nivel</p>
-    </div>
-</div>
+<x-ui.page-header title="Renovación de niveles" subtitle="Seguimiento de recordatorios enviados para reinscripción al siguiente nivel" />
 @include('partials.layout.reports-tabs')
 
 <div class="soft-kpi-grid soft-kpi-grid-4">

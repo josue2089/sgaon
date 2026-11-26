@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Cursos</h1>
-        <p class="page-subtitle">Panel operativo de cursos, planificación y avance académico</p>
-    </div>
-    <a class="btn" href="{{ route('courses.create') }}">Nuevo Curso</a>
-</div>
+<x-ui.page-header title="Cursos" subtitle="Panel operativo de cursos, planificación y avance académico">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('courses.create') }}">Nuevo Curso</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="metric-grid metric-grid-4">
     @include('partials.ui.metric-card', ['tone' => 'metric-blue', 'iconName' => 'book', 'label' => 'Total Cursos', 'value' => $stats['courses']])

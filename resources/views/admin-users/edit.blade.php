@@ -1,12 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar usuario admin</h1>
-        <p class="page-subtitle">{{ $user->email }}</p>
-    </div>
-    <a class="btn secondary" href="{{ route('admin-users.index') }}">Volver</a>
-</div>
+<x-ui.page-header title="Editar usuario admin">
+    <x-slot:subtitle>{{ $user->email }}</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('admin-users.index') }}">Volver</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="card">
     <form class="stack-sm" method="POST" action="{{ route('admin-users.update', $user) }}">

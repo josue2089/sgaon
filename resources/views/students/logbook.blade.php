@@ -1,16 +1,14 @@
 @extends('layouts.app')
 @section('content')
 {{-- Bitácora File A/B del alumno en un curso. #470 --}}
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Bitácora · {{ $title }}</h1>
-        <p class="page-subtitle">{{ $student?->full_name }} · {{ $levelName }}{{ $teacher ? ' · '.$teacher : '' }}</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header>
+    <x-slot:title>Bitácora · {{ $title }}</x-slot:title>
+    <x-slot:subtitle>{{ $student?->full_name }} · {{ $levelName }}{{ $teacher ? ' · '.$teacher : '' }}</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn" href="{{ $pdfUrl }}">Descargar PDF</a>
         <a class="btn secondary" href="{{ $backUrl }}">Volver</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="summary-grid">
     <div class="card summary-card"><div class="summary-label">Clases del curso</div><div class="summary-value">{{ $summary['total'] }}</div></div>

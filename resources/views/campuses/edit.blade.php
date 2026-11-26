@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar campus</h1>
-        <p class="page-subtitle">Actualiza datos de la sede</p>
-    </div>
-</div>
+<x-ui.page-header title="Editar campus" subtitle="Actualiza datos de la sede" />
 <div class="card">
     <form method="POST" action="{{ route('campuses.update', $campus) }}" enctype="multipart/form-data">
         @csrf

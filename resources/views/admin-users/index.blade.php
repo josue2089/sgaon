@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Usuarios admin</h1>
-        <p class="page-subtitle">Cuentas administrativas por sede</p>
-    </div>
-    <a class="btn" href="{{ route('admin-users.create') }}">Nuevo usuario admin</a>
-</div>
+<x-ui.page-header title="Usuarios admin" subtitle="Cuentas administrativas por sede">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('admin-users.create') }}">Nuevo usuario admin</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 @if($users->count() === 0)

@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar feriado</h1>
-        <p class="page-subtitle">Actualiza nombre, alcance y tipo del feriado.</p>
-    </div>
-</div>
+<x-ui.page-header title="Editar feriado" subtitle="Actualiza nombre, alcance y tipo del feriado." />
 
 <form method="POST" action="{{ route('holidays.update', $holiday) }}" class="card">
     @csrf

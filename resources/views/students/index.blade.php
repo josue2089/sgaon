@@ -1,11 +1,7 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Alumnos</h1>
-        <p class="page-subtitle">Gestiona todos los estudiantes</p>
-    </div>
-    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+<x-ui.page-header title="Alumnos" subtitle="Gestiona todos los estudiantes">
+    <x-slot:actions style="display:flex;gap:0.5rem;flex-wrap:wrap;">
         @if(\Illuminate\Support\Facades\Route::has('students.export'))
             <a class="btn secondary" href="{{ route('students.export', request()->query()) }}">Exportar CSV</a>
         @endif
@@ -14,8 +10,8 @@
         @endif
         <a class="btn secondary" href="{{ route('portal-access.index') }}">Accesos al portal</a>
         <a class="btn" href="{{ route('students.create') }}">Nuevo Alumno</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.students-tabs')
 
 <div class="soft-kpi-grid soft-kpi-grid-4">
