@@ -957,19 +957,13 @@ class StudentController extends Controller
             $message = $moved->count().' alumno(s) pasaron a histórico.';
             $skipped = $students->count() - $moved->count() + $outside;
         } else {
-            $sent = 0;
-            $noEmail = 0;
-            $nothing = 0;
-            foreach ($students as $student) {
-                $result = PaymentReminder::sendForStudent($student);
-                $sent += $result['sent'];
-                $noEmail += $result['no_email'];
-                if ($result['sent'] === 0 && $result['no_email'] === 0) {
-                    $nothing++;
-                }
-            }
+            // #543: un correo por destinatario, aunque se marquen varios hermanos.
+            $result = PaymentReminder::sendForStudents($students);
+            $sent = $result['mails'];
+            $noEmail = $result['no_email'];
+            $nothing = $result['without_charges'];
             AuditTrail::log($request, 'students.bulk_payment_reminder', null, ['student_ids' => $students->pluck('id')->all(), 'sent' => $sent]);
-            $message = "{$sent} recordatorio(s) de pago enviado(s).";
+            $message = "{$sent} correo(s) de recordatorio en camino, uno por destinatario.";
             $skipped = $outside;
             if ($nothing > 0 || $noEmail > 0) {
                 $notes = array_filter([
