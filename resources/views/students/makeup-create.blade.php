@@ -42,7 +42,7 @@
         </div>
         <div>
             <label for="makeup-teacher-id">Profesor</label>
-            <select id="makeup-teacher-id" name="teacher_id" required>
+            <select id="makeup-teacher-id" name="teacher_id" data-searchable data-search-placeholder="Buscar profesor…" required>
                 <option value="">Seleccione</option>
                 @foreach($teachers as $teacher)
                     <option value="{{ $teacher->id }}" @selected((int) old('teacher_id') === $teacher->id)>{{ $teacher->full_name }}</option>

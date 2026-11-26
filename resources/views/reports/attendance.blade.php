@@ -14,7 +14,7 @@
             <x-form.field label="Hasta" name="to" for="ratt-to"><input id="ratt-to" type="date" name="to" value="{{ request('to') }}"></x-form.field>
             <div>
                 <label for="ratt-group-id">Grupo</label>
-                <select id="ratt-group-id" name="group_id">
+                <select id="ratt-group-id" name="group_id" data-searchable data-search-placeholder="Buscar grupo o curso…">
                     <option value="">Todos</option>
                     @foreach($groups as $group)
                         <option value="{{ $group->id }}" @selected((int) request('group_id') === (int) $group->id)>{{ $group->name }}</option>

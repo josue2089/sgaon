@@ -32,7 +32,7 @@
             <option value="inactive" @selected($filters['status'] === 'inactive')>Inactivos</option>
         </select>
         {{-- #450 --}}
-        <select name="teacher_id" aria-label="Profesor">
+        <select name="teacher_id" aria-label="Profesor" data-searchable data-search-placeholder="Buscar profesor…">
             <option value="">Todos los profesores</option>
             @foreach($teachers as $teacher)
                 <option value="{{ $teacher->id }}" @selected($filters['teacher_id'] === (string) $teacher->id)>{{ $teacher->full_name }}</option>

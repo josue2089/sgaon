@@ -267,6 +267,9 @@ h5 {
 
 .table-wrap {
     overflow-x: auto;
+    /* El texto oculto (.sr-only, absoluto) de los encabezados queda dentro del scroll de la tabla
+       y no ensancha la página en el teléfono. */
+    position: relative;
 }
 
 .data-table th,
@@ -924,6 +927,13 @@ h5 {
 
 .searchable-select__option:hover {
     background: #f4f8fb;
+}
+
+.searchable-select__option.is-active {
+    background: #eaf2fb;
+    border-color: var(--line);
+    outline: 2px solid rgba(59, 130, 246, 0.45);
+    outline-offset: -2px;
 }
 
 .searchable-select__option.is-selected {

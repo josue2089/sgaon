@@ -162,6 +162,8 @@
                 const input = form.querySelector(`[name="${field}"]`);
                 if (input) input.value = data[field] ?? '';
             });
+            // #558: el selector de profesor con búsqueda muestra el valor cargado.
+            form.querySelector('[name="teacher_id"]')?.dispatchEvent(new Event('change'));
             levelSelects.forEach(syncLevels);
             form.querySelector('[name="program_level_id"]').value = data.program_level_id ?? '';
             form.querySelector('[name="capacity"]').min = Math.max(1, data.booked);
