@@ -24,7 +24,7 @@
         <div class="search">
             <input type="text" name="q" value="{{ $filters['q'] }}" placeholder="Buscar por grupo, curso o tema...">
         </div>
-        <select class="max-w-[260px]" name="group_id">
+        <select class="max-w-[260px]" name="group_id" data-searchable aria-label="Grupo" data-search-placeholder="Buscar grupo o curso…">
             <option value="">Todos los grupos</option>
             @foreach($groups as $group)
                 <option value="{{ $group->id }}" @selected((string) $filters['group_id'] === (string) $group->id)>{{ $group->name }}{{ $group->course ? ' · '.$group->course->name : '' }}</option>

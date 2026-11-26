@@ -1,7 +1,7 @@
 {{-- Campos de un bloque recuperativo (crear y editar). #452 --}}
 <div>
     <label for="{{ $prefix }}-teacher">Profesor</label>
-    <select id="{{ $prefix }}-teacher" name="teacher_id" required>
+    <select id="{{ $prefix }}-teacher" name="teacher_id" data-searchable data-search-placeholder="Buscar profesor…" required>
         <option value="">Selecciona</option>
         @foreach($teachers as $teacher)
             <option value="{{ $teacher->id }}" @selected((string) ($values['teacher_id'] ?? '') === (string) $teacher->id)>{{ $teacher->full_name }}</option>

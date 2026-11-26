@@ -25,13 +25,13 @@
         <div class="search">
             <input type="text" name="q" value="{{ $filters['q'] }}" placeholder="Buscar grupo, periodo, horario...">
         </div>
-        <select class="max-w-[220px]" name="course_id">
+        <select class="max-w-[220px]" name="course_id" data-searchable aria-label="Curso" data-search-placeholder="Buscar curso…">
             <option value="">Todos los cursos</option>
             @foreach($courses as $course)
                 <option value="{{ $course->id }}" @selected((string) $filters['course_id'] === (string) $course->id)>{{ $course->name }}</option>
             @endforeach
         </select>
-        <select class="max-w-[220px]" name="teacher_id">
+        <select class="max-w-[220px]" name="teacher_id" data-searchable aria-label="Profesor" data-search-placeholder="Buscar profesor…">
             <option value="">Todos los docentes</option>
             <option value="unassigned" @selected($filters['teacher_id'] === 'unassigned')>Sin asignar</option>
             @foreach($teachers as $teacher)
