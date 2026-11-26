@@ -141,7 +141,7 @@ sudo supervisorctl status
 ## 14. Backup inicial
 ```bash
 cd $APP_DIR
-bash scripts/ops/backup_db.sh
+sudo -u www-data bash scripts/ops/backup_db.sh
 ls -lah storage/backups
 ```
 

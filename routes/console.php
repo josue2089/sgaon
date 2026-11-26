@@ -9,6 +9,8 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Las horas son de Caracas: la app corre en America/Caracas (#368).
+// Respaldo diario de la base, antes de los procesos de la mañana; guarda 14 días. #544
+Schedule::command('db:backup')->dailyAt('03:30')->withoutOverlapping();
 Schedule::command('generate:alerts')->dailyAt('06:00');
 Schedule::command('finance:reconcile-charges')->dailyAt('05:50');
 Schedule::command('levels:send-renewal-reminders')->dailyAt('06:20');

@@ -139,6 +139,17 @@ return [
     ],
 
     /*
+    | Respaldos (db:backup / db:restore). #544
+    | mysqldump y mysql se buscan en el PATH salvo que se indique la ruta.
+    */
+    'backup' => [
+        'path' => env('DB_BACKUP_PATH', storage_path('backups')),
+        'keep_days' => (int) env('DB_BACKUP_KEEP_DAYS', 14),
+        'mysqldump' => env('DB_BACKUP_MYSQLDUMP', 'mysqldump'),
+        'mysql' => env('DB_BACKUP_MYSQL', 'mysql'),
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | Redis Databases
     |--------------------------------------------------------------------------
