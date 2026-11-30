@@ -47,7 +47,7 @@ php artisan schedule:list
 ```
 
 ## 6. Backups y restore
-- Respaldo automático: `db:backup` corre a diario a las 03:30 (requiere el cron de `schedule:run`) y conserva 14 días (`DB_BACKUP_KEEP_DAYS`).
+- Respaldo automático: `db:backup` corre a diario a las 03:30 (requiere el cron de `schedule:run`) y conserva 14 días (`DB_BACKUP_KEEP_DAYS`). Usa solo las credenciales de Laravel: mysqldump corre con `--no-defaults`, así que un `~/.my.cnf` del usuario del cron (en el VPS, el de root) no interfiere. Para confirmar que corrió: `ls storage/backups/db_*` o buscar `Respaldo fallido` en `laravel.log`.
 - Los archivos quedan en `storage/backups/db_<conexión>_<fecha>.sql.gz`, con permisos 600. Si el respaldo falla, el comando sale con error y no deja archivo.
 - Backup DB manual (antes de cada despliegue):
 ```bash
