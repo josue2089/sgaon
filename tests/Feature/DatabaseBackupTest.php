@@ -38,10 +38,12 @@ class DatabaseBackupTest extends TestCase
         $this->assertSame(file_get_contents($db), gzdecode(file_get_contents($files[0])));
     }
 
+    /** #564: --no-defaults va primero para que ~/.my.cnf (p. ej. el de root en el cron) no pise MYSQL_PWD. */
     public function test_mysql_backup_passes_password_by_env_and_verifies_footer(): void
     {
         $this->fakeBinary('mysqldump', <<<'SH'
-            [ "$1" = "--help" ] && { echo "  --set-gtid-purged=name"; exit 0; }
+            [ "$1" = "--no-defaults" ] || { echo "missing --no-defaults as first argument" >&2; exit 6; }
+            [ "$2" = "--help" ] && { echo "  --set-gtid-purged=name"; exit 0; }
             for arg in "$@"; do case "$arg" in *secret*) echo "password in args" >&2; exit 9;; esac; done
             case " $* " in *" --set-gtid-purged=OFF "*) ;; *) echo "missing gtid flag" >&2; exit 7;; esac
             [ "$MYSQL_PWD" = 'secret "q" $x' ] || { echo "bad MYSQL_PWD" >&2; exit 8; }
@@ -131,6 +133,7 @@ class DatabaseBackupTest extends TestCase
     {
         $received = $this->dir.'/received.sql';
         $this->fakeBinary('mysql', <<<SH
+            [ "\$1" = "--no-defaults" ] || exit 6
             [ "\$MYSQL_PWD" = 'secret' ] || exit 8
             cat > '{$received}'
             SH);

@@ -10,6 +10,9 @@ use Symfony\Component\Process\Process;
  * #544: respaldo y restauración de la base con las credenciales que usa Laravel (config/database.php),
  * no leyendo el .env a mano: así funcionan las claves con comillas o caracteres especiales.
  * La clave va por MYSQL_PWD, nunca en la línea de comando ni en la salida.
+ *
+ * #564: --no-defaults (siempre el primer argumento) hace que mysqldump y mysql no lean ~/.my.cnf ni /etc/mysql.
+ * El scheduler corre como root y /root/.my.cnf trae otra clave en [client], que pisa MYSQL_PWD.
  */
 class DatabaseBackup
 {
@@ -107,7 +110,7 @@ class DatabaseBackup
 
         try {
             $process = new Process(
-                [$this->binary('mysql'), ...$this->mysqlConnectionArgs($config), (string) $config['database']],
+                [$this->binary('mysql'), '--no-defaults', ...$this->mysqlConnectionArgs($config), (string) $config['database']],
                 null,
                 ['MYSQL_PWD' => (string) ($config['password'] ?? '')],
                 $input,
@@ -160,6 +163,7 @@ class DatabaseBackup
         $process = new Process(
             [
                 $this->binary('mysqldump'),
+                '--no-defaults',
                 ...$this->mysqlConnectionArgs($config),
                 '--single-transaction',
                 '--quick',
@@ -215,7 +219,7 @@ class DatabaseBackup
      */
     private function gtidArgs(): array
     {
-        $help = new Process([$this->binary('mysqldump'), '--help']);
+        $help = new Process([$this->binary('mysqldump'), '--no-defaults', '--help']);
         $help->run();
 
         return str_contains($help->getOutput(), 'set-gtid-purged') ? ['--set-gtid-purged=OFF'] : [];
