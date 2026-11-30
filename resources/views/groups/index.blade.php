@@ -5,13 +5,11 @@
     $withTeacher = $groups->getCollection()->filter(fn ($g) => !is_null($g->teacher_id))->count();
     $active = $groups->getCollection()->where('status', 'active')->count();
 @endphp
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Grupos 🧩</h1>
-        <p class="page-subtitle">Programación de grupos, docentes y horarios</p>
-    </div>
-    <a class="btn" href="{{ route('groups.create') }}">Nuevo grupo</a>
-</div>
+<x-ui.page-header title="Grupos 🧩" subtitle="Programación de grupos, docentes y horarios">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('groups.create') }}">Nuevo grupo</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="metric-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
     <div class="metric-card metric-blue"><div class="metric-label">Total Grupos</div><div class="metric-value">{{ $total }}</div></div>

@@ -1,15 +1,13 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Tasas BCV</h1>
-        <p class="page-subtitle">Tasas oficiales con las que se convierten los pagos en bolívares. Se sincronizan solas cada día a las 5:40 a. m.</p>
-    </div>
-    <form method="POST" action="{{ route('settings.exchange-rates.sync') }}" data-guard-submit>
-        @csrf
-        <button class="btn" type="submit" data-submit-busy-label="Consultando al BCV…">Sincronizar ahora</button>
-    </form>
-</div>
+<x-ui.page-header title="Tasas BCV" subtitle="Tasas oficiales con las que se convierten los pagos en bolívares. Se sincronizan solas cada día a las 5:40 a. m.">
+    <x-slot:actions>
+        <form method="POST" action="{{ route('settings.exchange-rates.sync') }}" data-guard-submit>
+            @csrf
+            <button class="btn" type="submit" data-submit-busy-label="Consultando al BCV…">Sincronizar ahora</button>
+        </form>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <div class="grid-2">

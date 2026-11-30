@@ -1,14 +1,12 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Observaciones del docente · {{ $course->name }}</h1>
-        <p class="page-subtitle">{{ $course->teacher?->full_name ? 'Profesor: '.$course->teacher->full_name : '' }} · Se muestran en la planilla de inscripción de cada alumno</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header>
+    <x-slot:title>Observaciones del docente · {{ $course->name }}</x-slot:title>
+    <x-slot:subtitle>{{ $course->teacher?->full_name ? 'Profesor: '.$course->teacher->full_name : '' }} · Se muestran en la planilla de inscripción de cada alumno</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('courses.grades.index', $course) }}">Volver a evaluaciones</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="POST" action="{{ route('courses.observations.update', $course) }}" class="card">
     @csrf

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Nuevo programa</h1>
-        <p class="page-subtitle">Crea una ruta académica principal.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('programs.index') }}">Volver</a>
-</div>
+<x-ui.page-header title="Nuevo programa" subtitle="Crea una ruta académica principal.">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('programs.index') }}">Volver</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="POST" action="{{ route('programs.store') }}" class="card stack-sm">
     @csrf

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Nuevo usuario admin</h1>
-        <p class="page-subtitle">Crear cuenta administrativa con acceso por sede</p>
-    </div>
-    <a class="btn secondary" href="{{ route('admin-users.index') }}">Volver</a>
-</div>
+<x-ui.page-header title="Nuevo usuario admin" subtitle="Crear cuenta administrativa con acceso por sede">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('admin-users.index') }}">Volver</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="card">
     <form class="stack-sm" method="POST" action="{{ route('admin-users.store') }}">

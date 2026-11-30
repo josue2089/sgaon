@@ -8,13 +8,12 @@
     $money = fn (array $amounts) => collect($amounts)->map(fn ($amount, $currency) => $currency === 'EUR' ? MoneyFormat::eur($amount) : MoneyFormat::usd($amount))->implode(' · ') ?: '—';
     $bucketLabels = ['owing' => 'con deuda', 'up_to_date' => 'al día', 'active' => 'activos', 'over_30' => 'con mora de más de 30 días'];
 @endphp
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Solvencia por sede</h1>
-        <p class="page-subtitle">Cuántos alumnos están al día y cuántos deben, por sede y tipo de programa. {{ $report['cutLabel'] }}.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('reports.solvency', array_merge($base, ['export' => 'summary_csv'])) }}">Exportar resumen</a>
-</div>
+<x-ui.page-header title="Solvencia por sede">
+    <x-slot:subtitle>Cuántos alumnos están al día y cuántos deben, por sede y tipo de programa. {{ $report['cutLabel'] }}.</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('reports.solvency', array_merge($base, ['export' => 'summary_csv'])) }}">Exportar resumen</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.reports-tabs')
 
 <form method="GET" action="{{ route('reports.solvency') }}" class="card">

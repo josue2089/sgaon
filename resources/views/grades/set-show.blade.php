@@ -1,15 +1,13 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">{{ $set->title ?: 'Evaluación '.$set->evaluated_on->format('d/m/Y') }}</h1>
-        <p class="page-subtitle">{{ $set->course?->name }} · {{ $set->evaluated_on->format('d/m/Y') }}</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header>
+    <x-slot:title>{{ $set->title ?: 'Evaluación '.$set->evaluated_on->format('d/m/Y') }}</x-slot:title>
+    <x-slot:subtitle>{{ $set->course?->name }} · {{ $set->evaluated_on->format('d/m/Y') }}</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('courses.grades.index', $set->course) }}">Historial del curso</a>
         <a class="btn {{ $set->isPublished() ? '' : 'secondary' }}" href="{{ route('grade-evaluation-sets.edit', $set) }}">{{ $set->isPublished() ? 'Editar' : 'Seguir cargando' }}</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 {{-- #447: borrador o publicada, y cuánto falta. --}}
 <div class="card grades-publish-card">

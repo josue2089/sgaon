@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar programa</h1>
-        <p class="page-subtitle">Actualiza datos base del programa.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('programs.show', $program) }}">Volver</a>
-</div>
+<x-ui.page-header title="Editar programa" subtitle="Actualiza datos base del programa.">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('programs.show', $program) }}">Volver</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="POST" action="{{ route('programs.update', $program) }}" class="card stack-sm">
     @csrf

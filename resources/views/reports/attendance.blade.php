@@ -1,12 +1,7 @@
 @extends('layouts.app')
 @section('content')
 <div class="card">
-    <div class="module-head">
-        <div>
-            <h1 class="page-title">Reporte de asistencia 📋</h1>
-            <p class="page-subtitle">Consulta y exporta asistencia por fecha y grupo</p>
-        </div>
-    </div>
+    <x-ui.page-header title="Reporte de asistencia 📋" subtitle="Consulta y exporta asistencia por fecha y grupo" />
 @include('partials.layout.reports-tabs')
     <form method="GET" action="{{ route('reports.attendance') }}">
         <div class="grid-2">
@@ -71,6 +66,7 @@
     @endif
 </div>
 <div class="card">
+    <div class="table-wrap">
     <table>
         <thead><tr><th scope="col">Fecha</th><th scope="col">Grupo</th><th scope="col">Alumno</th><th scope="col">Estado</th><th scope="col">Comentario</th></tr></thead>
         <tbody>
@@ -91,6 +87,7 @@
         @endforelse
         </tbody>
     </table>
+    </div>
     @if($records->hasPages())
         {{ $records->links() }}
     @endif

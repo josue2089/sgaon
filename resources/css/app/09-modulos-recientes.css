@@ -36,12 +36,15 @@
 }
 
 @media (max-width: 640px) {
-    .soft-kpi-grid-4 {
+    /* #559: la de 5 (recuperativas) también pasa a 2 columnas; antes ensanchaba la página. */
+    .soft-kpi-grid-4,
+    .soft-kpi-grid-5 {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 0.6rem;
     }
 
-    .soft-kpi-grid-4 > * {
+    .soft-kpi-grid-4 > *,
+    .soft-kpi-grid-5 > * {
         min-width: 0;
         padding: 0.75rem !important;
     }

@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Nuevo campus</h1>
-        <p class="page-subtitle">Registra una sede operativa de la academia</p>
-    </div>
-</div>
+<x-ui.page-header title="Nuevo campus" subtitle="Registra una sede operativa de la academia" />
 <div class="card">
     <form method="POST" action="{{ route('campuses.store') }}" enctype="multipart/form-data">
         @csrf

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Campus</h1>
-        <p class="page-subtitle">Administra las sedes disponibles en la plataforma</p>
-    </div>
-    <a class="btn" href="{{ route('campuses.create') }}">Nuevo campus</a>
-</div>
+<x-ui.page-header title="Campus" subtitle="Administra las sedes disponibles en la plataforma">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('campuses.create') }}">Nuevo campus</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="GET" action="{{ route('campuses.index') }}" class="card">
     <div class="fi-filter-bar">

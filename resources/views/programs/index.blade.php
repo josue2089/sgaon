@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Programas</h1>
-        <p class="page-subtitle">Administra las rutas académicas, sus niveles y clases base.</p>
-    </div>
-    <a class="btn" href="{{ route('programs.create') }}">Nuevo programa</a>
-</div>
+<x-ui.page-header title="Programas" subtitle="Administra las rutas académicas, sus niveles y clases base.">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('programs.create') }}">Nuevo programa</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <form method="GET" action="{{ route('programs.index') }}" class="card">

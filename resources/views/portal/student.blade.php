@@ -1,12 +1,9 @@
 @php use App\Support\MoneyFormat; @endphp
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Portal del Alumno</h1>
-        <p class="page-subtitle"><strong>{{ $student->full_name }}</strong> · {{ $student->email ?: 'Sin email' }}</p>
-    </div>
-</div>
+<x-ui.page-header title="Portal del Alumno">
+    <x-slot:subtitle><strong>{{ $student->full_name }}</strong> · {{ $student->email ?: 'Sin email' }}</x-slot:subtitle>
+</x-ui.page-header>
 
 @php
     $tabCounts = [

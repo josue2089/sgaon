@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Períodos 🗂️</h1>
-        <p class="page-subtitle">Catálogo informativo para organizar ciclos como 2026-Q1 o 2026-Q2</p>
-    </div>
-    <a class="btn" href="{{ route('periods.create') }}">Nuevo período</a>
-</div>
+<x-ui.page-header title="Períodos 🗂️" subtitle="Catálogo informativo para organizar ciclos como 2026-Q1 o 2026-Q2">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('periods.create') }}">Nuevo período</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <form method="GET" action="{{ route('periods.index') }}" class="card">

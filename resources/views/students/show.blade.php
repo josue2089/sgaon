@@ -2,11 +2,8 @@
 @section('content')
 @php use App\Support\MoneyFormat; @endphp
 
-<div class="module-head student-head">
-    <div>
-        <h1 class="page-title">Ficha del alumno</h1>
-    </div>
-    <div class="form-actions student-actions">
+<x-ui.page-header class="student-head" title="Ficha del alumno">
+    <x-slot:actions class="student-actions">
         <button class="btn" type="button" data-modal-open="enroll-modal">Inscribir en curso</button>
         @if(!empty($canManageStudentFinance))
             <button class="btn" type="button" data-modal-open="student-payment-modal">Registrar pago</button>
@@ -24,8 +21,8 @@
                 @endif
             </div>
         </details>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if(session('offer_first_payment') && !empty($canManageStudentFinance))
     {{-- #450: alta → inscripción → pago seguido. --}}

@@ -1,12 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar evaluación</h1>
-        <p class="page-subtitle">{{ $set->course?->name }} · {{ $set->evaluated_on->format('d/m/Y') }} · {{ $set->isPublished() ? 'Publicada' : 'Borrador' }}</p>
-    </div>
-    <a class="btn secondary" href="{{ route('grade-evaluation-sets.show', $set) }}">Volver</a>
-</div>
+<x-ui.page-header title="Editar evaluación">
+    <x-slot:subtitle>{{ $set->course?->name }} · {{ $set->evaluated_on->format('d/m/Y') }} · {{ $set->isPublished() ? 'Publicada' : 'Borrador' }}</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('grade-evaluation-sets.show', $set) }}">Volver</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="POST" action="{{ route('grade-evaluation-sets.update', $set) }}" class="grades-matrix-form">
     @csrf

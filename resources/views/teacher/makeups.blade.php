@@ -1,12 +1,7 @@
 @extends('layouts.app')
 @section('content')
 {{-- Mis recuperativas del profesor. #446 --}}
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Mis recuperativas</h1>
-        <p class="page-subtitle">Tus clases recuperativas de los últimos 30 días y las próximas. Marca si cada alumno asistió.</p>
-    </div>
-</div>
+<x-ui.page-header title="Mis recuperativas" subtitle="Tus clases recuperativas de los últimos 30 días y las próximas. Marca si cada alumno asistió." />
 
 @unless($teacher)
     <div class="card"><div class="empty-state-inline">Tu usuario no está vinculado a una ficha de profesor. Pide a la administración que lo revise.</div></div>

@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Feriados y días sin clase</h1>
-        <p class="page-subtitle">Días no laborables y días sin clase de cada colegio. Las clases de los cursos de la sede se recalculan al guardar.</p>
-    </div>
-    <a class="btn" href="{{ route('holidays.create') }}">{{ auth()->user()->isMasterAdmin() ? 'Nuevo feriado' : 'Nuevo día sin clase' }}</a>
-</div>
+<x-ui.page-header title="Feriados y días sin clase" subtitle="Días no laborables y días sin clase de cada colegio. Las clases de los cursos de la sede se recalculan al guardar.">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('holidays.create') }}">{{ auth()->user()->isMasterAdmin() ? 'Nuevo feriado' : 'Nuevo día sin clase' }}</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <form method="GET" action="{{ route('holidays.index') }}" class="card">

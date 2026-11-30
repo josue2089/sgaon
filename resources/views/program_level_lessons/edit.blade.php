@@ -1,12 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar clase base</h1>
-        <p class="page-subtitle">Actualiza la clase {{ $lesson->class_number }} del nivel {{ $level->name }}.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('program-levels.show', $level) }}">Volver</a>
-</div>
+<x-ui.page-header title="Editar clase base">
+    <x-slot:subtitle>Actualiza la clase {{ $lesson->class_number }} del nivel {{ $level->name }}.</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('program-levels.show', $level) }}">Volver</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="POST" action="{{ route('program-level-lessons.update', $lesson) }}" class="card stack-sm">
     @csrf

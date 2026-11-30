@@ -2,12 +2,7 @@
 @extends('layouts.app')
 @section('content')
 <div class="card">
-    <div class="module-head">
-        <div>
-            <h1 class="page-title">Reporte de pagos / CxC 💰</h1>
-            <p class="page-subtitle">Resumen de cargos y monto efectivamente pagado</p>
-        </div>
-    </div>
+    <x-ui.page-header title="Reporte de pagos / CxC 💰" subtitle="Resumen de cargos y monto efectivamente pagado" />
 @include('partials.layout.reports-tabs')
     <form method="GET" action="{{ route('reports.payments') }}">
         <div class="grid-3">
