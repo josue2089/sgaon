@@ -17,6 +17,12 @@ return [
     'default' => env('MAIL_MAILER', 'log'),
 
     /*
+    | #616: pausa los correos de la cola (ver App\Support\OutboundMail). También se activa con `php artisan mail:pause`.
+    */
+
+    'outbound_paused' => (bool) env('MAIL_OUTBOUND_PAUSED', false),
+
+    /*
     |--------------------------------------------------------------------------
     | Mailer Configurations
     |--------------------------------------------------------------------------

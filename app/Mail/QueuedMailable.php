@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Mail\Middleware\HoldWhenOutboundPaused;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\Factory as Queue;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -25,6 +26,21 @@ abstract class QueuedMailable extends Mailable implements ShouldQueue
 
     /** Menor que retry_after de la cola (90 s), para que el recibo en PDF no se envíe dos veces. */
     public $timeout = 60;
+
+    /** #616: el envío puede estar en pausa. */
+    public function middleware(): array
+    {
+        return [new HoldWhenOutboundPaused];
+    }
+
+    /** Si es false, con el envío en pausa el correo se descarta en vez de guardarse (resúmenes que se generan de nuevo). */
+    public function holdWhilePaused(): bool
+    {
+        return true;
+    }
+
+    /** Se llama cuando el correo se descarta por la pausa. */
+    public function discardedWhilePaused(): void {}
 
     public function queue(Queue $queue)
     {

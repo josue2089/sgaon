@@ -36,6 +36,20 @@ sudo supervisorctl update
 sudo supervisorctl start sgaon-worker:*
 ```
 
+### Pausar el correo (#616)
+Si el proveedor de correo no puede enviar (sin cupo, claves pendientes), conviene pausar el envío en vez de acumular errores:
+```bash
+sudo -u www-data php artisan mail:pause
+sudo -u www-data php artisan mail:resume --dry-run    # pendientes por tipo, sin enviar
+sudo -u www-data php artisan mail:resume              # quita la pausa y envía lo guardado, una sola vez
+sudo -u www-data php artisan mail:resume --only=PaymentReceiptMail   # solo algunos tipos
+sudo -u www-data php artisan mail:resume --only=MakeupSessionChangedMail --discard   # borrar pendientes viejos
+```
+- Mientras está en pausa, los avisos (recibos, cargos, recuperativas, invitaciones, renovación) se guardan en `held_mails`.
+- Los resúmenes diarios y los recordatorios de pago se descartan: se generan de nuevo al día siguiente.
+- `MAIL_OUTBOUND_PAUSED=true` en el .env también pausa; esa pausa solo se quita desde el .env.
+- El correo de credenciales de administrador no pasa por la cola y sigue saliendo.
+
 ## 5. Scheduler
 1. Instalar crontab:
 ```bash

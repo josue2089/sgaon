@@ -21,6 +21,18 @@ class PaymentReminderMail extends QueuedMailable
     /** @param  list<int>  $chargeIds */
     public function __construct(public string $recipient, public array $chargeIds) {}
 
+    /** #616: es diario; con el envío en pausa se descarta y se genera de nuevo. */
+    public function holdWhilePaused(): bool
+    {
+        return false;
+    }
+
+    /** El recordatorio no queda marcado como enviado y la cuota vuelve a estar disponible para el próximo envío. */
+    public function discardedWhilePaused(): void
+    {
+        PaymentReminder::release($this->recipient, $this->chargeIds);
+    }
+
     public function envelope(): Envelope
     {
         $types = $this->charges()->map(fn (Charge $charge) => PaymentReminder::typeFor($charge));
