@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Renovación de niveles</h1>
-        <p class="page-subtitle">Seguimiento de recordatorios enviados para reinscripción al siguiente nivel</p>
-    </div>
-</div>
+<x-ui.page-header title="Renovación de niveles" subtitle="Seguimiento de recordatorios enviados para reinscripción al siguiente nivel" />
 @include('partials.layout.reports-tabs')
 
 <div class="soft-kpi-grid soft-kpi-grid-4">
@@ -38,13 +33,13 @@
         <table class="data-table">
             <thead>
             <tr>
-                <th>Alumno</th>
-                <th>Mensaje</th>
-                <th>Fecha alerta</th>
-                <th>Email</th>
-                <th>Enviado</th>
-                <th>Estado</th>
-                <th></th>
+                <th scope="col">Alumno</th>
+                <th scope="col">Mensaje</th>
+                <th scope="col">Fecha alerta</th>
+                <th scope="col">Email</th>
+                <th scope="col">Enviado</th>
+                <th scope="col">Estado</th>
+                <th scope="col"><span class="sr-only">Acciones</span></th>
             </tr>
             </thead>
             <tbody>

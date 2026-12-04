@@ -1,12 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Abrir siguiente nivel</h1>
-        <p class="page-subtitle">Desde {{ $course->name }}{{ $course->end_date ? ' · termina el '.$course->end_date->format('d/m/Y') : '' }}</p>
-    </div>
-    <a class="btn secondary" href="{{ route('courses.show', $course) }}">Volver al curso</a>
-</div>
+<x-ui.page-header title="Abrir siguiente nivel">
+    <x-slot:subtitle>Desde {{ $course->name }}{{ $course->end_date ? ' · termina el '.$course->end_date->format('d/m/Y') : '' }}</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('courses.show', $course) }}">Volver al curso</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <form method="POST" action="{{ route('courses.next-level.store', $course) }}" class="card stack-sm" data-guard-submit data-confirm="Se creará el curso y se inscribirá a los alumnos seleccionados, con su mensualidad. ¿Continuar?">
     @csrf
@@ -25,7 +24,7 @@
         </div>
         <div>
             <label for="teacher_id">Profesor</label>
-            <select id="teacher_id" name="teacher_id" required>
+            <select id="teacher_id" name="teacher_id" data-searchable data-search-placeholder="Buscar profesor…" required>
                 <option value="">Selecciona un profesor</option>
                 @foreach($teachers as $teacher)
                     <option value="{{ $teacher->id }}" @selected((int) old('teacher_id', $course->teacher_id) === (int) $teacher->id)>{{ $teacher->full_name }}</option>

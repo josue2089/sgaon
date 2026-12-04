@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar nivel</h1>
-        <p class="page-subtitle">Ajusta nombre, código y orden del nivel</p>
-    </div>
-</div>
+<x-ui.page-header title="Editar nivel" subtitle="Ajusta nombre, código y orden del nivel" />
 <div class="card">
     <form method="POST" action="{{ route('academic-levels.update', $level) }}">
         @csrf

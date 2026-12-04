@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Métodos y cuentas de pago</h1>
-        <p class="page-subtitle">Configuración global por moneda (USD / EUR / Bs) visible en portal y financiero.</p>
-    </div>
-    <a class="btn" href="{{ route('settings.payment-methods.create') }}">Nuevo método</a>
-</div>
+<x-ui.page-header title="Métodos y cuentas de pago" subtitle="Configuración global por moneda (USD / EUR / Bs) visible en portal y financiero.">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('settings.payment-methods.create') }}">Nuevo método</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 @if($methods->isEmpty())
@@ -17,12 +15,12 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Moneda</th>
-                    <th>Tipo</th>
-                    <th>Etiqueta</th>
-                    <th>Cuenta</th>
-                    <th>Estado</th>
-                    <th></th>
+                    <th scope="col">Moneda</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Etiqueta</th>
+                    <th scope="col">Cuenta</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col"><span class="sr-only">Acciones</span></th>
                 </tr>
                 </thead>
                 <tbody>

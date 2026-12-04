@@ -5,13 +5,11 @@
     $today = $sessions->getCollection()->filter(fn ($s) => optional($s->session_date)?->isToday())->count();
     $week = $sessions->getCollection()->filter(fn ($s) => optional($s->session_date)?->isCurrentWeek())->count();
 @endphp
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Sesiones 🗓️</h1>
-        <p class="page-subtitle">Agenda de clases por grupo</p>
-    </div>
-    <a class="btn" href="{{ route('sessions.create') }}">Nueva sesión</a>
-</div>
+<x-ui.page-header title="Sesiones 🗓️" subtitle="Agenda de clases por grupo">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('sessions.create') }}">Nueva sesión</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="soft-kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
     <div class="soft-kpi"><div class="label">Total Sesiones</div><div class="value">{{ $total }}</div></div>
@@ -24,7 +22,7 @@
         <div class="search">
             <input type="text" name="q" value="{{ $filters['q'] }}" placeholder="Buscar por grupo, curso o tema...">
         </div>
-        <select class="max-w-[260px]" name="group_id">
+        <select class="max-w-[260px]" name="group_id" data-searchable aria-label="Grupo" data-search-placeholder="Buscar grupo o curso…">
             <option value="">Todos los grupos</option>
             @foreach($groups as $group)
                 <option value="{{ $group->id }}" @selected((string) $filters['group_id'] === (string) $group->id)>{{ $group->name }}{{ $group->course ? ' · '.$group->course->name : '' }}</option>

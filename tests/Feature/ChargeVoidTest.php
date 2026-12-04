@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ChargeDueReminderMail;
+use App\Mail\PaymentReminderMail;
 use App\Models\AuditLog;
 use App\Models\Campus;
 use App\Models\Charge;
@@ -147,8 +147,8 @@ class ChargeVoidTest extends TestCase
         $this->actingAs($this->master())->post(route('finance.charges.void', $charge), ['reason' => 'No corresponde']);
         $this->artisan('finance:send-payment-reminders')->assertSuccessful();
 
-        Mail::assertQueued(ChargeDueReminderMail::class, 1);
-        Mail::assertQueued(ChargeDueReminderMail::class, fn (ChargeDueReminderMail $mail) => $mail->charge->is($valid));
+        Mail::assertQueued(PaymentReminderMail::class, 1);
+        Mail::assertQueued(PaymentReminderMail::class, fn (PaymentReminderMail $mail) => $mail->chargeIds === [$valid->id]);
     }
 
     public function test_admin_can_void_charges_in_bulk_with_one_reason(): void

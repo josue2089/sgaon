@@ -6,13 +6,11 @@
     $completed = $enrollments->getCollection()->where('status', 'completed')->count();
     $avgProgress = (int) round($enrollments->getCollection()->avg('progress') ?? 0);
 @endphp
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Inscripciones 📝</h1>
-        <p class="page-subtitle">Control de alumnos inscritos por grupo</p>
-    </div>
-    <a class="btn" href="{{ route('enrollments.create') }}">Nueva inscripción</a>
-</div>
+<x-ui.page-header title="Inscripciones 📝" subtitle="Control de alumnos inscritos por grupo">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('enrollments.create') }}">Nueva inscripción</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.students-tabs')
 
 <div class="metric-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
@@ -27,7 +25,7 @@
         <div class="search">
             <input type="text" name="q" value="{{ $filters['q'] }}" placeholder="Buscar alumno (nombre, cédula, representante), grupo o curso...">
         </div>
-        <select class="max-w-[260px]" name="group_id">
+        <select class="max-w-[260px]" name="group_id" data-searchable aria-label="Grupo" data-search-placeholder="Buscar grupo o curso…">
             <option value="">Todos los grupos</option>
             @foreach($groups as $group)
                 <option value="{{ $group->id }}" @selected((string) $filters['group_id'] === (string) $group->id)>{{ $group->name }}{{ $group->course ? ' · '.$group->course->name : '' }}</option>

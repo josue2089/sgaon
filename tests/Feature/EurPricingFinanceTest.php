@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ChargeDueReminderMail;
 use App\Mail\ChargePendingMail;
+use App\Mail\PaymentReminderMail;
 use App\Models\AcademicLevel;
 use App\Models\Campus;
 use App\Models\Charge;
@@ -11,6 +11,8 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\ExchangeRate;
 use App\Models\Group;
+use App\Models\Payment;
+use App\Models\PaymentAllocation;
 use App\Models\PaymentMethod;
 use App\Models\Program;
 use App\Models\ProgramLevel;
@@ -280,7 +282,7 @@ class EurPricingFinanceTest extends TestCase
         ]);
 
         $response->assertRedirect();
-        $payment = \App\Models\Payment::query()->first();
+        $payment = Payment::query()->first();
         $this->assertNotNull($payment);
         $this->assertEquals(140.0, (float) $payment->amount);
         $charge->refresh();
@@ -355,7 +357,7 @@ class EurPricingFinanceTest extends TestCase
         $this->artisan('finance:send-payment-reminders')->assertSuccessful();
         $this->artisan('finance:send-payment-reminders')->assertSuccessful();
 
-        Mail::assertQueued(ChargeDueReminderMail::class, 1);
+        Mail::assertQueued(PaymentReminderMail::class, 1);
     }
 
     public function test_finance_summary_reports_invoiced_collected_and_projection(): void
@@ -372,7 +374,7 @@ class EurPricingFinanceTest extends TestCase
             'status' => 'partial',
         ]);
 
-        \App\Models\Payment::create([
+        Payment::create([
             'campus_id' => $student->campus_id,
             'student_id' => $student->id,
             'charge_id' => $charge->id,
@@ -383,8 +385,8 @@ class EurPricingFinanceTest extends TestCase
             'status' => 'confirmed',
         ]);
 
-        \App\Models\PaymentAllocation::create([
-            'payment_id' => \App\Models\Payment::first()->id,
+        PaymentAllocation::create([
+            'payment_id' => Payment::first()->id,
             'charge_id' => $charge->id,
             'amount_applied' => 140,
         ]);
@@ -407,8 +409,8 @@ class EurPricingFinanceTest extends TestCase
     {
         ['admin' => $admin, 'student' => $student] = $this->seedPricingContext();
 
-        $otherCampus = \App\Models\Campus::create(['name' => 'La Trinidad', 'code' => 'LT', 'status' => 'active']);
-        $otherStudent = \App\Models\Student::create([
+        $otherCampus = Campus::create(['name' => 'La Trinidad', 'code' => 'LT', 'status' => 'active']);
+        $otherStudent = Student::create([
             'campus_id' => $otherCampus->id,
             'first_name' => 'Otro',
             'last_name' => 'Alumno',
@@ -436,7 +438,7 @@ class EurPricingFinanceTest extends TestCase
             'status' => 'pending',
         ]);
 
-        \App\Models\Payment::create([
+        Payment::create([
             'campus_id' => $student->campus_id,
             'student_id' => $student->id,
             'amount' => 50,
@@ -446,7 +448,7 @@ class EurPricingFinanceTest extends TestCase
             'status' => 'confirmed',
         ]);
 
-        \App\Models\Payment::create([
+        Payment::create([
             'campus_id' => $otherCampus->id,
             'student_id' => $otherStudent->id,
             'amount' => 80,

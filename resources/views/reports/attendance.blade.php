@@ -1,20 +1,15 @@
 @extends('layouts.app')
 @section('content')
 <div class="card">
-    <div class="module-head">
-        <div>
-            <h1 class="page-title">Reporte de asistencia 📋</h1>
-            <p class="page-subtitle">Consulta y exporta asistencia por fecha y grupo</p>
-        </div>
-    </div>
+    <x-ui.page-header title="Reporte de asistencia 📋" subtitle="Consulta y exporta asistencia por fecha y grupo" />
 @include('partials.layout.reports-tabs')
     <form method="GET" action="{{ route('reports.attendance') }}">
         <div class="grid-2">
-            <div><label>Desde</label><input type="date" name="from" value="{{ request('from') }}"></div>
-            <div><label>Hasta</label><input type="date" name="to" value="{{ request('to') }}"></div>
+            <x-form.field label="Desde" name="from" for="ratt-from"><input id="ratt-from" type="date" name="from" value="{{ request('from') }}"></x-form.field>
+            <x-form.field label="Hasta" name="to" for="ratt-to"><input id="ratt-to" type="date" name="to" value="{{ request('to') }}"></x-form.field>
             <div>
-                <label>Grupo</label>
-                <select name="group_id">
+                <label for="ratt-group-id">Grupo</label>
+                <select id="ratt-group-id" name="group_id" data-searchable data-search-placeholder="Buscar grupo o curso…">
                     <option value="">Todos</option>
                     @foreach($groups as $group)
                         <option value="{{ $group->id }}" @selected((int) request('group_id') === (int) $group->id)>{{ $group->name }}</option>
@@ -39,7 +34,7 @@
             @csrf
             <input type="hidden" name="route_name" value="reports.attendance">
             <input class="max-w-[220px]" type="text" name="name" placeholder="Nombre del preset">
-            <button class="btn secondary" type="submit">Guardar preset</button>
+            <button class="btn secondary" type="submit">Guardar filtro</button>
         </form>
     </div>
     @if(($presets ?? collect())->count() > 0)
@@ -71,8 +66,9 @@
     @endif
 </div>
 <div class="card">
+    <div class="table-wrap">
     <table>
-        <thead><tr><th>Fecha</th><th>Grupo</th><th>Alumno</th><th>Estado</th><th>Comentario</th></tr></thead>
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Grupo</th><th scope="col">Alumno</th><th scope="col">Estado</th><th scope="col">Comentario</th></tr></thead>
         <tbody>
         @forelse($records as $record)
             <tr>
@@ -91,6 +87,7 @@
         @endforelse
         </tbody>
     </table>
+    </div>
     @if($records->hasPages())
         {{ $records->links() }}
     @endif

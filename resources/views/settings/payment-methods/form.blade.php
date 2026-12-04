@@ -3,13 +3,12 @@
 @php
     $isEdit = isset($paymentMethod) && $paymentMethod?->exists;
 @endphp
-<div class="module-head">
-    <div>
-        <h1 class="page-title">{{ $isEdit ? 'Editar método de pago' : 'Nuevo método de pago' }}</h1>
-        <p class="page-subtitle">Datos de cuenta que verá el usuario al elegir la moneda.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('settings.payment-methods.index') }}">Volver</a>
-</div>
+<x-ui.page-header subtitle="Datos de cuenta que verá el usuario al elegir la moneda.">
+    <x-slot:title>{{ $isEdit ? 'Editar método de pago' : 'Nuevo método de pago' }}</x-slot:title>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('settings.payment-methods.index') }}">Volver</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="card">
     <form method="POST" action="{{ $isEdit ? route('settings.payment-methods.update', $paymentMethod) : route('settings.payment-methods.store') }}" class="stack-sm">

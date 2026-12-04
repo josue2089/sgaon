@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar escala</h1>
-        <p class="page-subtitle">Actualiza posición, CEFR y recordatorio del nivel</p>
-    </div>
-</div>
+<x-ui.page-header title="Editar escala" subtitle="Actualiza posición, CEFR y recordatorio del nivel" />
 <div class="card">
     <form method="POST" action="{{ route('course-levels.update', $level) }}">
         @csrf

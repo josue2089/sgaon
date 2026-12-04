@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Nuevo horario 🕒</h1>
-        <p class="page-subtitle">Selecciona días de la semana y define una franja operativa</p>
-    </div>
-</div>
+<x-ui.page-header title="Nuevo horario 🕒" subtitle="Selecciona días de la semana y define una franja operativa" />
 <div class="card">
     <form method="POST" action="{{ route('schedules.store') }}">
         @csrf

@@ -1,15 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Alumnos Históricos</h1>
-        <p class="page-subtitle">Estudiantes inactivos, graduados o retirados</p>
-    </div>
-    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+<x-ui.page-header title="Alumnos Históricos" subtitle="Estudiantes inactivos, graduados o retirados">
+    <x-slot:actions style="display:flex;gap:0.5rem;flex-wrap:wrap;">
         <a class="btn secondary" href="{{ route('students.index') }}">Alumnos activos</a>
         <a class="btn" href="{{ route('students.historical.import') }}">Importar histórico</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.students-tabs')
 
 @if(session('success'))
@@ -66,12 +62,12 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Alumno</th>
-                    <th>Sede</th>
-                    <th>Programa</th>
-                    <th>Fecha inscripción</th>
-                    <th>Estado</th>
-                    <th></th>
+                    <th scope="col">Alumno</th>
+                    <th scope="col">Sede</th>
+                    <th scope="col">Programa</th>
+                    <th scope="col">Fecha inscripción</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col"><span class="sr-only">Acciones</span></th>
                 </tr>
                 </thead>
                 <tbody>

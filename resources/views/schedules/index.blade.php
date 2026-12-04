@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Horarios 🕒</h1>
-        <p class="page-subtitle">Define combinaciones de días y franjas horarias para usarlas en grupos</p>
-    </div>
-    <a class="btn" href="{{ route('schedules.create') }}">Nuevo horario</a>
-</div>
+<x-ui.page-header title="Horarios 🕒" subtitle="Define combinaciones de días y franjas horarias para usarlas en grupos">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('schedules.create') }}">Nuevo horario</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <form method="GET" action="{{ route('schedules.index') }}" class="card">
@@ -34,11 +32,11 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Días</th>
-                    <th>Horario</th>
-                    <th>Campus</th>
-                    <th>Estado</th>
-                    <th></th>
+                    <th scope="col">Días</th>
+                    <th scope="col">Horario</th>
+                    <th scope="col">Campus</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col"><span class="sr-only">Acciones</span></th>
                 </tr>
                 </thead>
                 <tbody>

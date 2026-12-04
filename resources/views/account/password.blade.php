@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Cambiar contraseña</h1>
-        <p class="page-subtitle">Usa al menos 8 caracteres.</p>
-    </div>
-</div>
+<x-ui.page-header title="Cambiar contraseña" subtitle="Usa al menos 8 caracteres." />
 
 <form method="POST" action="{{ route('account.password.update') }}" class="card stack-sm" data-guard-submit>
     @csrf

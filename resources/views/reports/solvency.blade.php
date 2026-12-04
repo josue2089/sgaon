@@ -8,13 +8,12 @@
     $money = fn (array $amounts) => collect($amounts)->map(fn ($amount, $currency) => $currency === 'EUR' ? MoneyFormat::eur($amount) : MoneyFormat::usd($amount))->implode(' · ') ?: '—';
     $bucketLabels = ['owing' => 'con deuda', 'up_to_date' => 'al día', 'active' => 'activos', 'over_30' => 'con mora de más de 30 días'];
 @endphp
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Solvencia por sede</h1>
-        <p class="page-subtitle">Cuántos alumnos están al día y cuántos deben, por sede y tipo de programa. {{ $report['cutLabel'] }}.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('reports.solvency', array_merge($base, ['export' => 'summary_csv'])) }}">Exportar resumen</a>
-</div>
+<x-ui.page-header title="Solvencia por sede">
+    <x-slot:subtitle>Cuántos alumnos están al día y cuántos deben, por sede y tipo de programa. {{ $report['cutLabel'] }}.</x-slot:subtitle>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('reports.solvency', array_merge($base, ['export' => 'summary_csv'])) }}">Exportar resumen</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.reports-tabs')
 
 <form method="GET" action="{{ route('reports.solvency') }}" class="card">
@@ -50,13 +49,13 @@
         <table class="data-table">
             <thead>
             <tr>
-                <th>Sede</th>
-                <th>Tipo</th>
-                <th>Alumnos activos</th>
-                <th>Al día</th>
-                <th>Con deuda</th>
-                <th>Mora &gt; 30 días</th>
-                <th>Deuda</th>
+                <th scope="col">Sede</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Alumnos activos</th>
+                <th scope="col">Al día</th>
+                <th scope="col">Con deuda</th>
+                <th scope="col">Mora &gt; 30 días</th>
+                <th scope="col">Deuda</th>
             </tr>
             </thead>
             <tbody>
@@ -108,7 +107,7 @@
     <div class="table-wrap">
         <table class="data-table">
             <thead>
-            <tr><th>Alumno</th><th>Sede / tipo</th><th>Curso</th><th>Representante</th><th>Deuda</th><th>Mora</th><th></th></tr>
+            <tr><th scope="col">Alumno</th><th scope="col">Sede / tipo</th><th scope="col">Curso</th><th scope="col">Representante</th><th scope="col">Deuda</th><th scope="col">Mora</th><th scope="col"><span class="sr-only">Acciones</span></th></tr>
             </thead>
             <tbody>
             @forelse($list as $row)

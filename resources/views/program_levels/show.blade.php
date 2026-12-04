@@ -1,19 +1,17 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">{{ $level->name }}</h1>
-        <p class="page-subtitle">Plantilla base por clase para el programa {{ $program->name }}.</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header>
+    <x-slot:title>{{ $level->name }}</x-slot:title>
+    <x-slot:subtitle>Plantilla base por clase para el programa {{ $program->name }}.</x-slot:subtitle>
+    <x-slot:actions>
         <form method="POST" action="{{ route('program-levels.duplicate', $level) }}">
             @csrf
             <button class="btn secondary" type="submit">Duplicar nivel</button>
         </form>
         <a class="btn" href="{{ route('program-level-lessons.create', $level) }}">Nueva clase base</a>
         <a class="btn secondary" href="{{ route('programs.show', $program) }}">Volver</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="detail-grid">
     <div class="card">
@@ -74,12 +72,12 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Clase</th>
-                    <th>Unidad</th>
-                    <th>Tipo</th>
-                    <th>Contenido</th>
-                    <th>Orden</th>
-                    <th></th>
+                    <th scope="col">Clase</th>
+                    <th scope="col">Unidad</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Contenido</th>
+                    <th scope="col">Orden</th>
+                    <th scope="col"><span class="sr-only">Acciones</span></th>
                 </tr>
                 </thead>
                 <tbody>

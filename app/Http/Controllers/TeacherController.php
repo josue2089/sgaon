@@ -15,6 +15,7 @@ use App\Models\User;
 use App\Services\PortalAccessService;
 use App\Support\AuditTrail;
 use App\Support\CampusScope;
+use App\Support\CoursePlanner;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -165,7 +166,8 @@ class TeacherController extends Controller
         $buildRows = function (Carbon $date, string $dayKey) use ($scheduleTemplates, $teachers, $sessions) {
             $filteredSchedules = $scheduleTemplates
                 ->filter(fn (ScheduleTemplate $schedule) => collect($schedule->days ?? [])->contains($dayKey))
-                ->unique(fn (ScheduleTemplate $schedule) => $schedule->starts_at.'-'.$schedule->ends_at)
+                // #570: SQLite puede guardar "14:20" y MySQL devuelve "14:20:00"; se compara siempre en H:i:s.
+                ->unique(fn (ScheduleTemplate $schedule) => CoursePlanner::normalizeTime($schedule->starts_at).'-'.CoursePlanner::normalizeTime($schedule->ends_at))
                 ->values();
 
             return $filteredSchedules->map(function (ScheduleTemplate $schedule) use ($teachers, $sessions, $date) {
@@ -173,8 +175,8 @@ class TeacherController extends Controller
                     $matches = $sessions->filter(function (ClassSession $session) use ($teacher, $schedule, $date) {
                         return (int) ($session->group?->teacher_id ?? 0) === (int) $teacher->id
                             && $session->session_date?->isSameDay($date)
-                            && $session->starts_at === $schedule->starts_at
-                            && $session->ends_at === $schedule->ends_at;
+                            && CoursePlanner::normalizeTime($session->starts_at) === CoursePlanner::normalizeTime($schedule->starts_at)
+                            && CoursePlanner::normalizeTime($session->ends_at) === CoursePlanner::normalizeTime($schedule->ends_at);
                     })->values();
 
                     return [
@@ -188,7 +190,7 @@ class TeacherController extends Controller
 
                 return [
                     'schedule' => $schedule,
-                    'time_label' => Carbon::createFromFormat('H:i:s', $schedule->starts_at)->format('g:i').' - '.Carbon::createFromFormat('H:i:s', $schedule->ends_at)->format('g:i A'),
+                    'time_label' => Carbon::createFromFormat('H:i:s', CoursePlanner::normalizeTime($schedule->starts_at))->format('g:i').' - '.Carbon::createFromFormat('H:i:s', CoursePlanner::normalizeTime($schedule->ends_at))->format('g:i A'),
                     'cells' => $cells,
                 ];
             })->values();
@@ -493,23 +495,28 @@ class TeacherController extends Controller
         }
 
         $previousEmail = $teacher->email;
-        $teacher->update($data);
-        AuditTrail::log($request, 'teacher.update', $teacher, $data);
+        // #454: ficha del profesor y correo de su usuario se guardan juntos.
+        $message = DB::transaction(function () use ($request, $teacher, $data, $previousEmail) {
+            $teacher->update($data);
+            AuditTrail::log($request, 'teacher.update', $teacher, $data);
 
-        // Si cambia el email del profesor, su usuario de acceso cambia con él y conserva sus cursos.
-        $message = 'Profesor actualizado.';
-        $newEmail = trim((string) ($data['email'] ?? ''));
-        $accessUser = $teacher->user;
-        if ($accessUser && $accessUser->role === User::ROLE_TEACHER && $newEmail !== '' && strcasecmp($newEmail, (string) $previousEmail) !== 0) {
-            $taken = User::query()->whereRaw('LOWER(email) = ?', [strtolower($newEmail)])->whereKeyNot($accessUser->id)->exists();
-            if ($taken) {
-                $message .= ' Ojo: el email '.$newEmail.' ya pertenece a otro usuario, así que el acceso del profesor sigue con '.$accessUser->email.'.';
-            } else {
-                $accessUser->update(['email' => $newEmail]);
-                AuditTrail::log($request, 'teacher.user_email_synced', $teacher, ['user_id' => $accessUser->id, 'email' => $newEmail]);
-                $message .= ' Ahora ingresa con '.$newEmail.'.';
+            // Si cambia el email del profesor, su usuario de acceso cambia con él y conserva sus cursos.
+            $message = 'Profesor actualizado.';
+            $newEmail = trim((string) ($data['email'] ?? ''));
+            $accessUser = $teacher->user;
+            if ($accessUser && $accessUser->role === User::ROLE_TEACHER && $newEmail !== '' && strcasecmp($newEmail, (string) $previousEmail) !== 0) {
+                $taken = User::query()->whereRaw('LOWER(email) = ?', [strtolower($newEmail)])->whereKeyNot($accessUser->id)->exists();
+                if ($taken) {
+                    $message .= ' Ojo: el email '.$newEmail.' ya pertenece a otro usuario, así que el acceso del profesor sigue con '.$accessUser->email.'.';
+                } else {
+                    $accessUser->update(['email' => $newEmail]);
+                    AuditTrail::log($request, 'teacher.user_email_synced', $teacher, ['user_id' => $accessUser->id, 'email' => $newEmail]);
+                    $message .= ' Ahora ingresa con '.$newEmail.'.';
+                }
             }
-        }
+
+            return $message;
+        });
 
         return redirect()->route('teachers.index')->with('success', $message);
     }

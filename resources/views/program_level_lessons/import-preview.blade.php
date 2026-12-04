@@ -1,15 +1,13 @@
 @extends('layouts.app')
 @section('content')
 {{-- Vista previa del CSV del plan de clases. #470 --}}
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Vista previa del plan · {{ $level->name }}</h1>
-        <p class="page-subtitle">{{ count($rows) }} clase(s) listas para importar en {{ $program->name }}.</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header>
+    <x-slot:title>Vista previa del plan · {{ $level->name }}</x-slot:title>
+    <x-slot:subtitle>{{ count($rows) }} clase(s) listas para importar en {{ $program->name }}.</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('program-levels.show', $level) }}">Cancelar</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if($rowErrors !== [])
     <div class="card">
@@ -25,7 +23,7 @@
 <div class="card table-card">
     <div class="table-wrap">
         <table class="data-table">
-            <thead><tr><th>Clase</th><th>Unidad</th><th>Contenido</th><th>Tipo</th><th>Acción</th></tr></thead>
+            <thead><tr><th scope="col">Clase</th><th scope="col">Unidad</th><th scope="col">Contenido</th><th scope="col">Tipo</th><th scope="col">Acción</th></tr></thead>
             <tbody>
             @forelse($rows as $row)
                 <tr>

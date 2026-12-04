@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Nueva escala</h1>
-        <p class="page-subtitle">Configura la escala secuencial de progresión de cursos</p>
-    </div>
-</div>
+<x-ui.page-header title="Nueva escala" subtitle="Configura la escala secuencial de progresión de cursos" />
 <div class="card">
     <form method="POST" action="{{ route('course-levels.store') }}">
         @csrf

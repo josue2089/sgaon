@@ -1,12 +1,7 @@
 @extends('layouts.app')
 @section('content')
 {{-- Mis recuperativas del profesor. #446 --}}
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Mis recuperativas</h1>
-        <p class="page-subtitle">Tus clases recuperativas de los últimos 30 días y las próximas. Marca si cada alumno asistió.</p>
-    </div>
-</div>
+<x-ui.page-header title="Mis recuperativas" subtitle="Tus clases recuperativas de los últimos 30 días y las próximas. Marca si cada alumno asistió." />
 
 @unless($teacher)
     <div class="card"><div class="empty-state-inline">Tu usuario no está vinculado a una ficha de profesor. Pide a la administración que lo revise.</div></div>
@@ -21,7 +16,7 @@
                     <div class="table-sub">{{ $session->program?->name ?? 'Programa N/D' }}{{ $session->programLevel ? ' · '.$session->programLevel->name : '' }} · {{ $session->bookings->count() }}/{{ $session->capacity }} reservados</div>
                     <div class="table-wrap">
                         <table class="data-table">
-                            <thead><tr><th>Alumno</th><th>Clase que recupera</th><th>Estado</th><th>Asistencia</th></tr></thead>
+                            <thead><tr><th scope="col">Alumno</th><th scope="col">Clase que recupera</th><th scope="col">Estado</th><th scope="col">Asistencia</th></tr></thead>
                             <tbody>
                             @forelse($session->bookings as $booking)
                                 @php($missed = $booking->makeupRequest?->missedSession)

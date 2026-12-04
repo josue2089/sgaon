@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Niveles</h1>
-        <p class="page-subtitle">Catálogo académico base por campus</p>
-    </div>
-    <a class="btn" href="{{ route('academic-levels.create') }}">Nuevo nivel</a>
-</div>
+<x-ui.page-header title="Niveles" subtitle="Catálogo académico base por campus">
+    <x-slot:actions>
+        <a class="btn" href="{{ route('academic-levels.create') }}">Nuevo nivel</a>
+    </x-slot:actions>
+</x-ui.page-header>
 @include('partials.layout.config-tabs')
 
 <form method="GET" action="{{ route('academic-levels.index') }}" class="card">
@@ -26,12 +24,12 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Nombre</th>
-                    <th>Código</th>
-                    <th>Campus</th>
-                    <th>Orden</th>
-                    <th>Descripción</th>
-                    <th></th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Código</th>
+                    <th scope="col">Campus</th>
+                    <th scope="col">Orden</th>
+                    <th scope="col">Descripción</th>
+                    <th scope="col"><span class="sr-only">Acciones</span></th>
                 </tr>
                 </thead>
                 <tbody>

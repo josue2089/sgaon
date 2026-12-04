@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Accesos al portal</h1>
-        <p class="page-subtitle">Invita a representantes y alumnos a entrar con su usuario y contraseña.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('students.index') }}">Volver a alumnos</a>
-</div>
+<x-ui.page-header title="Accesos al portal" subtitle="Invita a representantes y alumnos a entrar con su usuario y contraseña.">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('students.index') }}">Volver a alumnos</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="soft-kpi-grid soft-kpi-grid-4">
     @include('partials.ui.soft-kpi', ['class' => 'centered', 'label' => 'Se pueden invitar', 'value' => $summary['invitable']])

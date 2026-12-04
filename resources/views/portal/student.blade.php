@@ -1,12 +1,9 @@
 @php use App\Support\MoneyFormat; @endphp
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Portal del Alumno</h1>
-        <p class="page-subtitle"><strong>{{ $student->full_name }}</strong> · {{ $student->email ?: 'Sin email' }}</p>
-    </div>
-</div>
+<x-ui.page-header title="Portal del Alumno">
+    <x-slot:subtitle><strong>{{ $student->full_name }}</strong> · {{ $student->email ?: 'Sin email' }}</x-slot:subtitle>
+</x-ui.page-header>
 
 @php
     $tabCounts = [
@@ -72,7 +69,7 @@
     @else
         <div class="card table-card">
             <h3 class="section-title section-title-sm">Inscripciones</h3>
-            <div class="table-wrap"><table class="data-table"><thead><tr><th>Curso</th><th>Grupo</th><th>Estado</th><th>Progreso</th><th>Bitácora</th></tr></thead><tbody>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Curso</th><th scope="col">Grupo</th><th scope="col">Estado</th><th scope="col">Progreso</th><th scope="col">Bitácora</th></tr></thead><tbody>
             @foreach($enrollments as $enrollment)
                 <tr><td>{{ $enrollment->group->course->name ?? '' }}</td><td>{{ $enrollment->group->name ?? '' }}</td><td>@include('partials.ui.status', ['status' => $enrollment->status, 'domain' => 'enrollment'])</td><td>{{ $enrollment->progress }}%</td><td>@if($enrollment->group_id)<a href="{{ route('portal.student.logbook.pdf', $enrollment) }}">PDF</a>@endif</td></tr>
             @endforeach

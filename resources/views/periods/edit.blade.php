@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar período ✏️</h1>
-        <p class="page-subtitle">Actualiza código, descripción o estado del período</p>
-    </div>
-</div>
+<x-ui.page-header title="Editar período ✏️" subtitle="Actualiza código, descripción o estado del período" />
 <div class="card">
     <form method="POST" action="{{ route('periods.update', $period) }}">
         @csrf

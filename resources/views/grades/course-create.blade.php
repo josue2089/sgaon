@@ -1,12 +1,11 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Nueva evaluación · {{ $course->name }}</h1>
-        <p class="page-subtitle">Puedes guardar a medias y completar después. Las familias la ven solo cuando la publicas.</p>
-    </div>
-    <a class="btn secondary" href="{{ route('courses.grades.index', $course) }}">Cancelar</a>
-</div>
+<x-ui.page-header subtitle="Puedes guardar a medias y completar después. Las familias la ven solo cuando la publicas.">
+    <x-slot:title>Nueva evaluación · {{ $course->name }}</x-slot:title>
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('courses.grades.index', $course) }}">Cancelar</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if($enrollments->isEmpty())
     <div class="card"><div class="empty-state-inline">No hay alumnos activos en este curso.</div></div>

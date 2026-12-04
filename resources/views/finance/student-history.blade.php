@@ -4,17 +4,14 @@
 @endphp
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Historial financiero</h1>
-        <p class="page-subtitle">{{ $student->full_name }} · línea de tiempo de cargos, pagos y aplicaciones</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header title="Historial financiero">
+    <x-slot:subtitle>{{ $student->full_name }} · línea de tiempo de cargos, pagos y aplicaciones</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('finance.index', ['student_id' => $student->id]) }}">Ver en financiero</a>
         <a class="btn secondary" href="{{ route('students.show', $student) }}">Ficha del alumno</a>
         <a class="btn secondary" href="{{ route('students.edit', $student) }}">Editar alumno</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="card">
     <form method="GET" class="fi-filter-bar history-filter-bar">

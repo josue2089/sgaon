@@ -1,11 +1,6 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Editar horario ✏️</h1>
-        <p class="page-subtitle">Ajusta días, tramo horario o estado del catálogo</p>
-    </div>
-</div>
+<x-ui.page-header title="Editar horario ✏️" subtitle="Ajusta días, tramo horario o estado del catálogo" />
 <div class="card">
     <form method="POST" action="{{ route('schedules.update', $schedule) }}">
         @csrf

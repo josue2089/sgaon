@@ -1,15 +1,13 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">{{ $set->title ?: 'Evaluación '.$set->evaluated_on->format('d/m/Y') }}</h1>
-        <p class="page-subtitle">{{ $set->course?->name }} · {{ $set->evaluated_on->format('d/m/Y') }}</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header>
+    <x-slot:title>{{ $set->title ?: 'Evaluación '.$set->evaluated_on->format('d/m/Y') }}</x-slot:title>
+    <x-slot:subtitle>{{ $set->course?->name }} · {{ $set->evaluated_on->format('d/m/Y') }}</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('courses.grades.index', $set->course) }}">Historial del curso</a>
         <a class="btn {{ $set->isPublished() ? '' : 'secondary' }}" href="{{ route('grade-evaluation-sets.edit', $set) }}">{{ $set->isPublished() ? 'Editar' : 'Seguir cargando' }}</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 {{-- #447: borrador o publicada, y cuánto falta. --}}
 <div class="card grades-publish-card">
@@ -25,13 +23,13 @@
     </div>
     @error('publish')<div class="form-error">{{ $message }}</div>@enderror
     @if($set->isPublished())
-        <form method="POST" action="{{ route('grade-evaluation-sets.unpublish', $set) }}" onsubmit="return confirm('Las familias dejarán de ver esta evaluación. ¿Continuar?')">
+        <form method="POST" action="{{ route('grade-evaluation-sets.unpublish', $set) }}" data-confirm-title="Volver a borrador" data-confirm-ok="Volver a borrador" data-confirm="Las familias dejarán de ver esta evaluación.">
             @csrf
             @method('DELETE')
             <button class="btn secondary" type="submit">Volver a borrador</button>
         </form>
     @else
-        <form method="POST" action="{{ route('grade-evaluation-sets.publish', $set) }}" @if($completeCount < $roster->count()) onsubmit="return confirm('Hay alumnos sin las cinco notas. Las familias verán solo lo cargado. ¿Publicar igual?')" @endif>
+        <form method="POST" action="{{ route('grade-evaluation-sets.publish', $set) }}" @if($completeCount < $roster->count()) data-confirm-title="Publicar evaluación incompleta" data-confirm-ok="Publicar igual" data-confirm="Hay alumnos sin las cinco notas. Las familias verán solo lo cargado." @endif>
             @csrf
             <button class="btn" type="submit">Publicar a las familias</button>
         </form>

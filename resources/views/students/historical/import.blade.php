@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Importar alumnos históricos</h1>
-        <p class="page-subtitle">Formato ancho (Picacho/Cascada) o ledger 13-16</p>
-    </div>
-    <a class="btn secondary" href="{{ route('students.historical.index') }}">Volver a históricos</a>
-</div>
+<x-ui.page-header title="Importar alumnos históricos" subtitle="Formato ancho (Picacho/Cascada) o ledger 13-16">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('students.historical.index') }}">Volver a históricos</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if(session('error'))
     <div class="card mb-4 text-[#b91c1c]">{{ session('error') }}</div>
@@ -60,14 +58,14 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Fila</th>
-                    <th>Hoja</th>
-                    <th>Alumno</th>
-                    <th>Inscripción</th>
-                    <th>Programa</th>
-                    <th>Estado</th>
-                    <th>Acción</th>
-                    <th>Resultado</th>
+                    <th scope="col">Fila</th>
+                    <th scope="col">Hoja</th>
+                    <th scope="col">Alumno</th>
+                    <th scope="col">Inscripción</th>
+                    <th scope="col">Programa</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acción</th>
+                    <th scope="col">Resultado</th>
                 </tr>
                 </thead>
                 <tbody>

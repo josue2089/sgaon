@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">Importar alumnos</h1>
-        <p class="page-subtitle">Carga masiva desde Excel CCL (ficha y programa de inscripción)</p>
-    </div>
-    <a class="btn secondary" href="{{ route('students.index') }}">Volver a alumnos</a>
-</div>
+<x-ui.page-header title="Importar alumnos" subtitle="Carga masiva desde Excel CCL (ficha y programa de inscripción)">
+    <x-slot:actions>
+        <a class="btn secondary" href="{{ route('students.index') }}">Volver a alumnos</a>
+    </x-slot:actions>
+</x-ui.page-header>
 
 @if(session('error'))
     <div class="card mb-4 text-[#b91c1c]">{{ session('error') }}</div>
@@ -59,13 +57,13 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Fila</th>
-                    <th>Alumno</th>
-                    <th>Nivel</th>
-                    <th>Programa</th>
-                    <th>Estado</th>
-                    <th>Acción</th>
-                    <th>Resultado</th>
+                    <th scope="col">Fila</th>
+                    <th scope="col">Alumno</th>
+                    <th scope="col">Nivel</th>
+                    <th scope="col">Programa</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acción</th>
+                    <th scope="col">Resultado</th>
                 </tr>
                 </thead>
                 <tbody>

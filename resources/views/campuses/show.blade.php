@@ -1,20 +1,16 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">🏫 {{ $campus->name }}</h1>
-        <p class="page-subtitle">
-            {{ $campus->code }}
+<x-ui.page-header>
+    <x-slot:title>🏫 {{ $campus->name }}</x-slot:title>
+    <x-slot:subtitle>{{ $campus->code }}
             @if(collect([$campus->city, $campus->state, $campus->country])->filter()->isNotEmpty())
                 · {{ collect([$campus->city, $campus->state, $campus->country])->filter()->implode(', ') }}
-            @endif
-        </p>
-    </div>
-    <div>
+            @endif</x-slot:subtitle>
+    <x-slot:actions>
         <a class="btn secondary" href="{{ route('campuses.index') }}">Volver</a>
         <a class="btn" href="{{ route('campuses.edit', $campus) }}">Editar</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="metric-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));">
     <div class="metric-card metric-blue">
@@ -67,7 +63,7 @@
     @if($programPrices->isNotEmpty())
         <div class="table-wrap">
             <table class="data-table">
-                <thead><tr><th>Programa</th><th>Precio mensual</th><th></th></tr></thead>
+                <thead><tr><th scope="col">Programa</th><th scope="col">Precio mensual</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
                 <tbody>
                 @foreach($programPrices as $price)
                     <tr>

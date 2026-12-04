@@ -12,6 +12,8 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\GradeEntry;
 use App\Models\Group;
+use App\Models\MakeupRequest;
+use App\Models\Payment;
 use App\Models\PaymentMethod;
 use App\Models\Period;
 use App\Models\Program;
@@ -40,6 +42,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -147,7 +150,8 @@ class StudentController extends Controller
             ->orderBy('campus_id')
             ->orderBy('last_name')
             ->orderBy('first_name')
-            ->get();
+            ->orderBy('id') // desempate: lazy() lee por páginas y necesita un orden estable
+            ->lazy(500); // #454: se lee por bloques mientras se escribe el CSV.
 
         $filename = 'alumnos_'.now()->format('Y-m-d_His').'.csv';
 
@@ -321,10 +325,15 @@ class StudentController extends Controller
         }
 
         try {
-            $student = Student::create($data);
-            $this->syncRepresentative($student, $request->input('representative', []));
-            $this->syncAuthorizedContacts($student, $request->input('authorized_contacts', []));
-            AuditTrail::log($request, 'student.create', $student, $data);
+            // #454: alumno, representante y contactos se guardan juntos.
+            $student = DB::transaction(function () use ($request, $data) {
+                $student = Student::create($data);
+                $this->syncRepresentative($student, $request->input('representative', []));
+                $this->syncAuthorizedContacts($student, $request->input('authorized_contacts', []));
+                AuditTrail::log($request, 'student.create', $student, $data);
+
+                return $student;
+            });
         } finally {
             optional($lock)->release();
         }
@@ -345,13 +354,7 @@ class StudentController extends Controller
             'student' => $student->load(['representatives', 'authorizedContacts']),
             'campuses' => $campuses->get(),
             'programs' => $programs,
-            'auditLogs' => AuditLog::query()
-                ->with('user')
-                ->where('auditable_type', Student::class)
-                ->where('auditable_id', $student->id)
-                ->latest()
-                ->limit(12)
-                ->get(),
+            'auditLogs' => $this->studentAuditLogs($student),
         ]);
     }
 
@@ -370,10 +373,12 @@ class StudentController extends Controller
             $data['profile_photo_path'] = $request->file('profile_photo')->store('profiles/students', 'public');
         }
 
-        $student->update($data);
-        $this->syncRepresentative($student, $request->input('representative', []));
-        $this->syncAuthorizedContacts($student, $request->input('authorized_contacts', []));
-        AuditTrail::log($request, 'student.update', $student, $data);
+        DB::transaction(function () use ($request, $student, $data) {
+            $student->update($data);
+            $this->syncRepresentative($student, $request->input('representative', []));
+            $this->syncAuthorizedContacts($student, $request->input('authorized_contacts', []));
+            AuditTrail::log($request, 'student.update', $student, $data);
+        });
 
         return redirect()->route('students.show', $student)->with('success', 'Alumno actualizado.');
     }
@@ -586,13 +591,7 @@ class StudentController extends Controller
                 ->limit(15)
                 ->get(),
             'chargeHistory' => $student->charges->take(15),
-            'auditLogs' => AuditLog::query()
-                ->with('user')
-                ->where('auditable_type', Student::class)
-                ->where('auditable_id', $student->id)
-                ->latest()
-                ->limit(12)
-                ->get(),
+            'auditLogs' => $this->studentAuditLogs($student),
         ];
     }
 
@@ -958,19 +957,13 @@ class StudentController extends Controller
             $message = $moved->count().' alumno(s) pasaron a histórico.';
             $skipped = $students->count() - $moved->count() + $outside;
         } else {
-            $sent = 0;
-            $noEmail = 0;
-            $nothing = 0;
-            foreach ($students as $student) {
-                $result = PaymentReminder::sendForStudent($student);
-                $sent += $result['sent'];
-                $noEmail += $result['no_email'];
-                if ($result['sent'] === 0 && $result['no_email'] === 0) {
-                    $nothing++;
-                }
-            }
+            // #543: un correo por destinatario, aunque se marquen varios hermanos.
+            $result = PaymentReminder::sendForStudents($students);
+            $sent = $result['mails'];
+            $noEmail = $result['no_email'];
+            $nothing = $result['without_charges'];
             AuditTrail::log($request, 'students.bulk_payment_reminder', null, ['student_ids' => $students->pluck('id')->all(), 'sent' => $sent]);
-            $message = "{$sent} recordatorio(s) de pago enviado(s).";
+            $message = "{$sent} correo(s) de recordatorio en camino, uno por destinatario.";
             $skipped = $outside;
             if ($nothing > 0 || $noEmail > 0) {
                 $notes = array_filter([
@@ -985,6 +978,35 @@ class StudentController extends Controller
         return $skipped > 0
             ? back()->with('success', $message)->with('warning', "{$skipped} alumno(s) no se tocaron (ya estaban en histórico o no son de tu sede).")
             : back()->with('success', $message);
+    }
+
+    /**
+     * Historial completo del alumno (#451): su ficha más sus cargos, pagos, inscripciones, recuperativas y documentos.
+     *
+     * @return Collection<int, AuditLog>
+     */
+    private function studentAuditLogs(Student $student, int $limit = 40): Collection
+    {
+        $related = [
+            Student::class => [$student->id],
+            Charge::class => Charge::query()->where('student_id', $student->id)->pluck('id')->all(),
+            Payment::class => Payment::query()->where('student_id', $student->id)->pluck('id')->all(),
+            Enrollment::class => Enrollment::query()->where('student_id', $student->id)->pluck('id')->all(),
+            MakeupRequest::class => MakeupRequest::query()->where('student_id', $student->id)->pluck('id')->all(),
+            StudentAttachment::class => StudentAttachment::query()->where('student_id', $student->id)->pluck('id')->all(),
+        ];
+
+        return AuditLog::query()
+            ->with('user')
+            ->where(function ($query) use ($related) {
+                foreach (array_filter($related) as $type => $ids) {
+                    $query->orWhere(fn ($byType) => $byType->where('auditable_type', $type)->whereIn('auditable_id', $ids));
+                }
+            })
+            ->latest()
+            ->latest('id')
+            ->limit($limit)
+            ->get();
     }
 
     public function moveToHistorical(Request $request, Student $student): RedirectResponse

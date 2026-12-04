@@ -1,16 +1,13 @@
 @extends('layouts.app')
 @section('content')
-<div class="module-head">
-    <div>
-        <h1 class="page-title">{{ $program->name }}</h1>
-        <p class="page-subtitle">Gestiona niveles editables y plantillas por clase del programa.</p>
-    </div>
-    <div class="form-actions">
+<x-ui.page-header subtitle="Gestiona niveles editables y plantillas por clase del programa.">
+    <x-slot:title>{{ $program->name }}</x-slot:title>
+    <x-slot:actions>
         <a class="btn" href="{{ route('program-levels.create', $program) }}">Nuevo nivel</a>
         <a class="btn secondary" href="{{ route('programs.edit', $program) }}">Editar programa</a>
         <a class="btn secondary" href="{{ route('programs.index') }}">Volver</a>
-    </div>
-</div>
+    </x-slot:actions>
+</x-ui.page-header>
 
 <div class="detail-grid">
     <div class="card">
@@ -51,15 +48,15 @@
             <table class="data-table">
                 <thead>
                 <tr>
-                    <th>Orden</th>
-                    <th>Nivel</th>
-                    <th>Código</th>
-                    <th>CEFR / GSE</th>
-                    <th>Horas</th>
-                    <th>Clases base</th>
-                    <th>Cursos</th>
-                    <th>Estatus</th>
-                    <th></th>
+                    <th scope="col">Orden</th>
+                    <th scope="col">Nivel</th>
+                    <th scope="col">Código</th>
+                    <th scope="col">CEFR / GSE</th>
+                    <th scope="col">Horas</th>
+                    <th scope="col">Clases base</th>
+                    <th scope="col">Cursos</th>
+                    <th scope="col">Estatus</th>
+                    <th scope="col"><span class="sr-only">Acciones</span></th>
                 </tr>
                 </thead>
                 <tbody>
