@@ -25,6 +25,12 @@ class TeacherDailyMail extends QueuedMailable
     ) {
     }
 
+    /** #616: es diario; con el envío en pausa se descarta y se genera de nuevo. */
+    public function holdWhilePaused(): bool
+    {
+        return false;
+    }
+
     public function envelope(): Envelope
     {
         $classes = $this->todaySessions->count();
