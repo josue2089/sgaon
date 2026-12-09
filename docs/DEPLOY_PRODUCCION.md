@@ -50,6 +50,12 @@ sudo -u www-data php artisan mail:resume --only=MakeupSessionChangedMail --disca
 - `MAIL_OUTBOUND_PAUSED=true` en el .env también pausa; esa pausa solo se quita desde el .env.
 - El correo de credenciales de administrador no pasa por la cola y sigue saliendo.
 
+### Logs (#635)
+- Instalar la rotación: `sudo install -o root -g root -m 644 docs/deploy/LOGROTATE_sgaon.conf /etc/logrotate.d/sgaon` y comprobar con `sudo logrotate -d /etc/logrotate.d/sgaon`.
+- Rota `laravel.log` y `worker.log` a diario, conserva 14 días comprimidos (`laravel.log-AAAAMMDD.gz`).
+- No usar `LOG_STACK=daily`: el scheduler corre como root y el archivo del día podría quedar sin permiso de escritura para www-data.
+- La cola se limpia sola: `queue:prune-failed` (más de 30 días) y `model:prune` de HeldMail (enviados hace más de 30 días).
+
 ## 5. Scheduler
 1. Instalar crontab:
 ```bash

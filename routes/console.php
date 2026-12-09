@@ -21,3 +21,7 @@ Schedule::command('finance:generate-extracurricular-charges')->dailyAt('06:05');
 Schedule::command('admins:send-daily-pending')->dailyAt('07:00');
 // Resumen diario de cada profesor (clases de hoy, asistencias pendientes y recuperativas), a las 7:00. #446
 Schedule::command('teachers:send-daily-summary')->dailyAt('07:00');
+
+// #635: limpieza de registros viejos de la cola (trabajos fallidos y correos ya enviados tras una pausa).
+Schedule::command('queue:prune-failed', ['--hours' => 720])->dailyAt('04:10');
+Schedule::command('model:prune', ['--model' => [\App\Models\HeldMail::class]])->dailyAt('04:15');
