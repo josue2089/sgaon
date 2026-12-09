@@ -126,6 +126,16 @@ class TodayInbox
         )->count();
         $items[] = self::item('no_enrollment', 'Alumnos activos sin inscripción', 'Están activos pero no tienen curso: inscríbelos o pásalos a histórico.', $withoutEnrollment, 'students.index', ['enrollment' => 'none'], 'Ver alumnos', 'info');
 
+        if ($user->isMasterAdmin()) {
+            // #634: correos o tareas que fallaron, o el envío en pausa.
+            $health = QueueHealth::summary();
+            $items[] = self::item('queue_health', 'Correos o tareas que fallaron', match (true) {
+                $health['paused'] => 'El envío de correos está en pausa.',
+                $health['failed'] > 0 => 'En las últimas 24 horas. Error más frecuente: '.$health['top_error'],
+                default => 'Los correos y tareas de las últimas 24 horas salieron bien.',
+            }, $health['failed'] + ($health['paused'] ? 1 : 0), 'data-health.index', [], 'Revisar', 'danger', '#correo-cola');
+        }
+
         return array_values(array_filter($items));
     }
 

@@ -101,9 +101,11 @@ class QueuedMailSafetyTest extends TestCase
 
     public function test_family_mails_are_queued_and_credentials_are_not(): void
     {
+        // Salen en el acto: las credenciales y el aviso de fallos de la cola (#634), que debe salir aunque la cola falle.
+        $direct = [\App\Mail\AdminCredentialsMail::class, \App\Mail\QueueHealthMail::class];
         foreach (glob(app_path('Mail/*Mail.php')) as $file) {
             $class = 'App\\Mail\\'.basename($file, '.php');
-            $this->assertSame($class !== \App\Mail\AdminCredentialsMail::class, is_subclass_of($class, ShouldQueue::class), $class);
+            $this->assertSame(! in_array($class, $direct, true), is_subclass_of($class, ShouldQueue::class), $class);
         }
     }
 
