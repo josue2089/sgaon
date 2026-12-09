@@ -78,6 +78,12 @@ sudo -u www-data bash scripts/ops/backup_db.sh
 bash scripts/ops/restore_db.sh storage/backups/<archivo> --yes
 ```
 
+### Copia fuera del servidor (#636)
+- Cada `db:backup` sube el archivo al disco `backups_offsite` cuando `DB_BACKUP_OFFSITE_DISK=backups_offsite`, verifica que el tamaño coincida y borra las copias externas de más de `DB_BACKUP_OFFSITE_KEEP_DAYS` días (30). Solo borra archivos `db_*.gz`.
+- Variables en el .env: `BACKUP_S3_KEY`, `BACKUP_S3_SECRET`, `BACKUP_S3_REGION`, `BACKUP_S3_BUCKET` y, para proveedores que no son AWS (Backblaze B2, etc.), `BACKUP_S3_ENDPOINT` (y `BACKUP_S3_PATH_STYLE=true` si el proveedor lo pide). Prefijo dentro del bucket: `BACKUP_S3_PREFIX` (sgaon).
+- La clave solo necesita listar, leer, escribir y borrar en ese bucket.
+- Si la subida falla, el respaldo local queda igual y el error va a `laravel.log` ("Respaldo externo fallido").
+
 ## 7. Hardening mínimo
 - `APP_DEBUG=false`
 - HTTPS obligatorio

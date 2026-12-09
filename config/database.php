@@ -147,6 +147,9 @@ return [
         'keep_days' => (int) env('DB_BACKUP_KEEP_DAYS', 14),
         'mysqldump' => env('DB_BACKUP_MYSQLDUMP', 'mysqldump'),
         'mysql' => env('DB_BACKUP_MYSQL', 'mysql'),
+        // #636: copia fuera del servidor. Vacío = desactivada (el respaldo local sigue igual).
+        'offsite_disk' => env('DB_BACKUP_OFFSITE_DISK'),
+        'offsite_keep_days' => (int) env('DB_BACKUP_OFFSITE_KEEP_DAYS', 30),
     ],
 
     /*
