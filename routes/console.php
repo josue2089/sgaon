@@ -24,3 +24,7 @@ Schedule::command('teachers:send-daily-summary')->dailyAt('07:00');
 
 // #634: después de los envíos de las 07:00 y sus reintentos.
 Schedule::command('system:check-queue-health')->dailyAt('08:00');
+
+// #635: limpieza de registros viejos de la cola (trabajos fallidos y correos ya enviados tras una pausa).
+Schedule::command('queue:prune-failed', ['--hours' => 720])->dailyAt('04:10');
+Schedule::command('model:prune', ['--model' => [\App\Models\HeldMail::class]])->dailyAt('04:15');
