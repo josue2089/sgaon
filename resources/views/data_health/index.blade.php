@@ -32,6 +32,24 @@
         </form>
     </div>
 
+    <div class="card" id="correo-cola">
+        <div class="section-head section-head-tight">
+            <h2 class="section-title section-title-md">Correo y cola</h2>
+            @include('partials.ui.status-badge', ['tone' => $queueHealth['has_problems'] ? 'danger' : 'ok', 'text' => $queueHealth['has_problems'] ? 'Revisar' : 'Al día'])
+        </div>
+        <div class="detail-list">
+            <div><strong>Envío de correos:</strong> {{ $queueHealth['paused'] ? 'en pausa' : 'activo' }}@if($queueHealth['held'] > 0) <span class="entity-sub">({{ $queueHealth['held'] }} correos esperando)</span>@endif</div>
+            <div><strong>Fallidos en las últimas {{ $queueHealth['hours'] }} horas:</strong> {{ $queueHealth['failed'] }}</div>
+            @foreach($queueHealth['by_type'] as $type => $total)
+                <div class="entity-sub">{{ $type }}: {{ $total }}</div>
+            @endforeach
+            @if($queueHealth['top_error'])
+                <div><strong>Error más frecuente:</strong> {{ $queueHealth['top_error'] }}</div>
+            @endif
+        </div>
+        <p class="entity-sub">Si hay fallos o pausa, cada mañana a las 08:00 se avisa por correo al administrador principal.</p>
+    </div>
+
     <div class="card">
         <h2 class="section-title section-title-md">Personas</h2>
         <div class="detail-list">

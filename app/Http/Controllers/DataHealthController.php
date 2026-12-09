@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AuditLog;
 use App\Support\AuditTrail;
 use App\Support\DataHealth;
+use App\Support\QueueHealth;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -23,6 +24,7 @@ class DataHealthController extends Controller
             'teachersWithoutAccess' => DataHealth::teachersWithoutAccess(),
             'representativesToMerge' => DataHealth::representativesToMerge(),
             'representativesToReview' => DataHealth::representativesToReview(),
+            'queueHealth' => QueueHealth::summary(),
             'lastReconcile' => AuditLog::query()->where('action', 'data_health.reconcile_charges')->latest('id')->first(),
         ]);
     }

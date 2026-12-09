@@ -21,3 +21,6 @@ Schedule::command('finance:generate-extracurricular-charges')->dailyAt('06:05');
 Schedule::command('admins:send-daily-pending')->dailyAt('07:00');
 // Resumen diario de cada profesor (clases de hoy, asistencias pendientes y recuperativas), a las 7:00. #446
 Schedule::command('teachers:send-daily-summary')->dailyAt('07:00');
+
+// #634: después de los envíos de las 07:00 y sus reintentos.
+Schedule::command('system:check-queue-health')->dailyAt('08:00');
