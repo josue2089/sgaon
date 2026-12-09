@@ -119,11 +119,8 @@
                     <div class="row"><span class="label">Número:</span> {{ $receipt->receipt_number }}</div>
                     <div class="row"><span class="label">Alumno:</span> {{ $payment->student->full_name ?? 'N/D' }}</div>
                     <div class="row"><span class="label">Fecha:</span> {{ $receipt->issued_at?->format('d/m/Y') ?? 'N/D' }}</div>
-                    <div class="row"><span class="label">Monto pagado (USD aplicado):</span> {{ \App\Support\MoneyFormat::usd((float) $payment->amount) }}</div>
-                    @if(($payment->currency ?? 'USD') === 'VES')
-                        <div class="row"><span class="label">Monto en Bs:</span> {{ \App\Support\MoneyFormat::ves((float) ($payment->original_amount ?? 0)) }}</div>
-                        <div class="row"><span class="label">Tasa BCV:</span> {{ \App\Support\MoneyFormat::rate((float) $payment->exchange_rate) }}</div>
-                    @endif
+                    {{-- #637: en la moneda del pago, igual que el recibo en pantalla y el correo (en Bs, con la tasa y lo aplicado). --}}
+                    <div class="row"><span class="label">Monto pagado:</span> {{ \App\Support\MoneyFormat::dualLine($payment) }}</div>
                     <div class="row"><span class="label">Método:</span> {{ $payment->method ?: 'Sin método' }}</div>
                     <div class="row"><span class="label">Referencia:</span> {{ $payment->reference ?: 'Sin referencia' }}</div>
                     <div class="row"><span class="label">Recibido por:</span> {{ $payment->receivedBy?->name ?? 'N/D' }}</div>
