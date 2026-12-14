@@ -15,6 +15,7 @@ use App\Http\Controllers\CourseNextLevelController;
 use App\Http\Controllers\CourseObservationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataHealthController;
+use App\Http\Controllers\RepresentativeReviewController;
 use App\Http\Controllers\EnrollmentChangeController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\ExchangeRateController;
@@ -141,6 +142,9 @@ Route::middleware(['auth', 'campus.access'])->group(function () {
         Route::middleware('master.admin')->group(function () {
             Route::get('/data-health', [DataHealthController::class, 'index'])->name('data-health.index');
             Route::post('/data-health/reconcile-charges', [DataHealthController::class, 'reconcileCharges'])->name('data-health.reconcile-charges');
+            Route::get('/data-health/representatives', [RepresentativeReviewController::class, 'index'])->name('data-health.representatives');
+            Route::post('/data-health/representatives/merge', [RepresentativeReviewController::class, 'merge'])->name('data-health.representatives.merge');
+            Route::post('/data-health/representatives/dismiss', [RepresentativeReviewController::class, 'dismiss'])->name('data-health.representatives.dismiss');
             Route::resource('admin-users', AdminUserController::class)
                 ->except(['show'])
                 ->parameters(['admin-users' => 'user']);

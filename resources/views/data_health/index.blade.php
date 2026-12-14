@@ -58,14 +58,7 @@
             <div><strong>Grupos de representantes para revisar a mano:</strong> {{ count($representativesToReview) }}</div>
         </div>
         @if($representativesToReview !== [])
-            <details>
-                <summary>Ver grupos para revisar</summary>
-                <ul>
-                    @foreach($representativesToReview as $item)
-                        <li>{{ $item['reason'] }}: fichas {{ implode(', ', $item['ids']) }}</li>
-                    @endforeach
-                </ul>
-            </details>
+            <a class="btn secondary" href="{{ route('data-health.representatives') }}">Revisar representantes</a>
         @endif
     </div>
 </div>
