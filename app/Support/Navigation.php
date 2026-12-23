@@ -113,6 +113,7 @@ class Navigation
         $canView = $user->role === User::ROLE_ADMIN && $user->hasPermission('reports.view');
 
         return array_values(array_filter([
+            self::child('Master', 'reports.master', ['reports.master'], $canView, $current),
             self::child('Asistencia', 'reports.attendance', ['reports.attendance'], $canView, $current),
             self::child('Cobranza y pagos', 'reports.payments', ['reports.payments'], $canView, $current),
             self::child('Solvencia por sede', 'reports.solvency', ['reports.solvency'], $canView, $current),

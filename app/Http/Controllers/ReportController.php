@@ -25,6 +25,7 @@ use App\Support\CampusScope;
 use App\Support\CsvExport;
 use App\Support\DateFormat;
 use App\Support\FinanceReconcile;
+use App\Support\MasterReport;
 use App\Support\PrivateFiles;
 use App\Support\SolvencyReport;
 use App\Support\StatusLabel;
@@ -253,6 +254,29 @@ class ReportController extends Controller
                 'pending' => (clone $summaryQuery)->whereNull('emailed_at')->count(),
                 'open' => (clone $summaryQuery)->where('status', 'open')->count(),
             ],
+        ]);
+    }
+
+    /** "Master": alumnos activos por profesor, nivel y grupo, de un vistazo. #655 */
+    public function master(Request $request): View|StreamedResponse
+    {
+        $filters = $request->validate([
+            'campus_id' => ['nullable', 'integer'],
+            'teacher_id' => ['nullable', 'regex:/^(none|\d+)$/'],
+            'level' => ['nullable', 'string', 'max:100'],
+            'q' => ['nullable', 'string', 'max:100'],
+        ]) + ['campus_id' => null, 'teacher_id' => null, 'level' => null, 'q' => null];
+        $filters['campus_id'] = $filters['campus_id'] && $this->canAccessCampus((int) $filters['campus_id']) ? (int) $filters['campus_id'] : null;
+        $report = MasterReport::build($request->user(), $filters);
+
+        if ($request->query('export') === 'csv') {
+            return CsvExport::download('master-'.now()->format('Y-m-d').'.csv', MasterReport::CSV_HEADERS, fn () => MasterReport::csvRows($report));
+        }
+
+        return view('reports.master', [
+            'report' => $report,
+            'filters' => $filters,
+            'campuses' => $this->allowedCampusesQuery()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
