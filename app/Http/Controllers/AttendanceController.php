@@ -37,12 +37,12 @@ class AttendanceController extends Controller
 
         $sessionId = $request->integer('class_session_id');
         $session = $sessionId ? (clone $sessionsQuery)->where('id', $sessionId)->first() : null;
-        // Solo inscripciones activas, más las que ya tienen registro en esta clase (historial). #437
+        // Solo inscripciones activas o completadas, más las que ya tienen registro en esta clase (historial). #437
         $enrollments = $session
             ? Enrollment::with(['student.representatives'])
                 ->where('group_id', $session->group_id)
                 ->where(fn ($query) => $query
-                    ->where('status', 'active')
+                    ->attended()
                     ->orWhereHas('attendanceRecords', fn ($records) => $records->where('class_session_id', $session->id)))
                 ->get()
             : collect();
@@ -91,7 +91,7 @@ class AttendanceController extends Controller
         $listQuery = (clone $sessionsQuery)
             ->with(['group' => fn ($query) => $query
                 ->with(['course', 'teacher'])
-                ->withCount(['enrollments as active_enrollments_count' => fn ($enrollments) => $enrollments->where('status', 'active')])])
+                ->withCount(['enrollments as active_enrollments_count' => fn ($enrollments) => $enrollments->attended()])])
             ->withCount('attendanceRecords')
             ->orderBy('starts_at')
             ->orderBy('id');
@@ -99,7 +99,7 @@ class AttendanceController extends Controller
             $listQuery->whereDate('session_date', '>=', $today->copy()->subDays(14)->toDateString())
                 ->whereDate('session_date', '<=', $today->toDateString())
                 ->whereDoesntHave('attendanceRecords')
-                ->whereHas('group.enrollments', fn ($query) => $query->where('status', 'active'));
+                ->whereHas('group.enrollments', fn ($query) => $query->attended());
         } elseif ($filterDate) {
             $listQuery->whereDate('session_date', $filterDate);
         } else {
@@ -241,7 +241,7 @@ class AttendanceController extends Controller
             ->where('group_id', $session->group_id)
             ->whereIn('id', $enrollmentIds)
             ->where(fn ($query) => $query
-                ->where('status', 'active')
+                ->attended()
                 ->orWhereHas('attendanceRecords', fn ($records) => $records->where('class_session_id', $session->id)))
             ->pluck('id');
         if ($enrollmentIds->diff($validIds)->isNotEmpty()) {

@@ -60,7 +60,7 @@ class CourseObservationController extends Controller
     {
         return Student::query()
             ->whereHas('enrollments', fn ($query) => $query
-                ->where('status', 'active')
+                ->attended()
                 ->whereHas('group', fn ($group) => $group->where('course_id', $course->id)))
             ->orderBy('first_name')
             ->orderBy('last_name')

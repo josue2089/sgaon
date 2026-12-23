@@ -117,7 +117,7 @@ class StudentMakeupController extends Controller
     {
         return $student->enrollments()
             ->with('group.course')
-            ->where('status', 'active')
+            ->attended()
             ->orderByDesc('enrolled_at')
             ->get();
     }
