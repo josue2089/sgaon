@@ -771,7 +771,71 @@ textarea {
     }
 }
 
+/* Reporte Master: un grupo por fila y sus alumnos numerados en columnas. #655 */
+.master-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.master-table td {
+    vertical-align: top;
+}
+
+.master-table th:last-child {
+    width: 58%;
+}
+
+.master-students {
+    columns: 13rem auto;
+    column-gap: 1.25rem;
+    margin: 0;
+    padding-left: 1.9rem;
+    list-style: decimal;
+}
+
+.master-students li {
+    break-inside: avoid;
+    padding: 0.1rem 0;
+}
+
+.master-students li::marker {
+    color: var(--muted);
+}
+
+@media screen and (max-width: 760px) {
+    .master-table thead {
+        display: none;
+    }
+
+    .master-table,
+    .master-table tbody,
+    .master-table tr,
+    .master-table td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .master-table tr {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #dbe6f7;
+    }
+
+    .master-table td {
+        padding: 0.15rem 0;
+        border: 0;
+    }
+
+    .master-table td[data-label]::before {
+        content: attr(data-label) ': ';
+        color: var(--muted);
+    }
+}
+
 @media print {
+    .no-print,
+    .section-tabs,
     .fi-header,
     .flash,
     .form-actions,
@@ -793,6 +857,16 @@ textarea {
 
     body {
         background: #fff !important;
+    }
+
+    .master-table tr {
+        break-inside: avoid;
+    }
+
+    .master-table a,
+    .master-students a {
+        color: inherit;
+        font-weight: 400;
     }
 }
 
