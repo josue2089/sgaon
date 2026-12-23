@@ -50,7 +50,7 @@ class EnrollmentCompletionService
         return $rows->count();
     }
 
-    public function complete(Enrollment $enrollment, Enrollment $continuedBy, string $via, ?int $byUserId = null): void
+    public function complete(Enrollment $enrollment, ?Enrollment $continuedBy, string $via, ?int $byUserId = null): void
     {
         DB::transaction(function () use ($enrollment, $continuedBy, $via, $byUserId): void {
             $enrollment->update(['status' => Enrollment::STATUS_COMPLETED]);
@@ -59,7 +59,7 @@ class EnrollmentCompletionService
                 'action' => 'enrollment.completed',
                 'auditable_type' => Enrollment::class,
                 'auditable_id' => $enrollment->id,
-                'payload' => ['previous_status' => 'active', 'continued_by_enrollment_id' => $continuedBy->id, 'via' => $via],
+                'payload' => ['previous_status' => 'active', 'continued_by_enrollment_id' => $continuedBy?->id, 'via' => $via],
             ]);
         });
     }

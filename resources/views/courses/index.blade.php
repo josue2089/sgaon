@@ -2,6 +2,7 @@
 @section('content')
 <x-ui.page-header title="Cursos" subtitle="Panel operativo de cursos, planificación y avance académico">
     <x-slot:actions>
+        <a class="btn secondary" href="{{ route('courses.finished.index') }}">Terminados por cerrar</a>
         <a class="btn" href="{{ route('courses.create') }}">Nuevo Curso</a>
     </x-slot:actions>
 </x-ui.page-header>

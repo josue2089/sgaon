@@ -118,6 +118,8 @@ class TodayInbox
         )->count();
         $items[] = self::item('portal_renewals', 'Renovaciones desde el portal', 'Familias que inscribieron al siguiente nivel en las últimas 24 horas.', $portalRenewals, 'enrollments.index', ['source' => 'portal'], 'Ver inscripciones', 'info');
 
+        $items[] = self::item('finished_courses', 'Cursos terminados por cerrar', 'Ya pasó su fecha de fin y todavía tienen alumnos activos.', FinishedCourses::query($user)->count(), 'courses.finished.index', [], 'Revisar cursos', 'warn');
+
         $withoutEnrollment = CampusScope::apply(
             Student::query()
                 ->where('status', 'active')
