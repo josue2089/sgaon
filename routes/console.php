@@ -11,6 +11,8 @@ Artisan::command('inspire', function () {
 // Las horas son de Caracas: la app corre en America/Caracas (#368).
 // Respaldo diario de la base, antes de los procesos de la mañana; guarda 14 días. #544
 Schedule::command('db:backup')->dailyAt('03:30')->withoutOverlapping();
+// Cierra la inscripción anterior de quienes ya pasaron de nivel, antes de alertas y reportes. #657
+Schedule::command('enrollments:complete-finished')->dailyAt('04:30')->withoutOverlapping();
 Schedule::command('generate:alerts')->dailyAt('06:00');
 Schedule::command('finance:reconcile-charges')->dailyAt('05:50');
 Schedule::command('levels:send-renewal-reminders')->dailyAt('06:20');

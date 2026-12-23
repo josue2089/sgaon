@@ -44,7 +44,7 @@ class TodayInbox
         $pendingAttendance = fn () => CampusScope::apply(
             ClassSession::query()
                 ->whereDoesntHave('attendanceRecords')
-                ->whereHas('group.enrollments', fn ($query) => $query->where('status', 'active'))
+                ->whereHas('group.enrollments', fn ($query) => $query->attended())
                 ->when($teacher || $isTeacher, fn ($query) => Teacher::constrainSessions($query, $teacher)),
             $user
         );

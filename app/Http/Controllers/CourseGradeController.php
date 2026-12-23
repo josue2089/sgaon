@@ -51,7 +51,7 @@ class CourseGradeController extends Controller
 
         $enrollments = Enrollment::query()
             ->where('group_id', $group->id)
-            ->where('status', 'active')
+            ->attended()
             ->with('student')
             ->orderBy('student_id')
             ->get();
@@ -81,13 +81,13 @@ class CourseGradeController extends Controller
 
         $enrollmentIds = Enrollment::query()
             ->where('group_id', $group->id)
-            ->where('status', 'active')
+            ->attended()
             ->pluck('id')
             ->map(fn ($id) => (int) $id)
             ->all();
 
         if ($enrollmentIds === []) {
-            return back()->withErrors(['entries' => 'No hay alumnos activos en este curso.']);
+            return back()->withErrors(['entries' => 'No hay alumnos en este curso.']);
         }
 
         $validated = $request->validate($this->rules($enrollmentIds));
@@ -248,7 +248,7 @@ class CourseGradeController extends Controller
     }
 
     /**
-     * Alumnos de la evaluación: los que ya tienen nota más los activos del grupo, para completar lo que faltó.
+     * Alumnos de la evaluación: los que ya tienen nota más los que cursan o completaron el grupo, para completar lo que faltó.
      *
      * @return Collection<int, array{enrollment: Enrollment, entry: ?GradeEntry}>
      */
@@ -262,7 +262,7 @@ class CourseGradeController extends Controller
             ->where(function ($query) use ($entries, $groupId) {
                 $query->whereIn('id', $entries->keys()->all() ?: [0]);
                 if ($groupId) {
-                    $query->orWhere(fn ($active) => $active->where('group_id', $groupId)->where('status', 'active'));
+                    $query->orWhere(fn ($active) => $active->where('group_id', $groupId)->attended());
                 }
             })
             ->get()
