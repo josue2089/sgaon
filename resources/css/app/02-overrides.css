@@ -1264,3 +1264,9 @@ textarea {
         grid-template-columns: 1fr;
     }
 }
+
+/* Cursos terminados por cerrar. #658 */
+.finished-help { margin: 0 0 .75rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: .35rem; }
+@media (min-width: 768px) {
+    .fi-filter-bar.finished-bar { grid-template-columns: minmax(200px, 1fr) minmax(250px, 1fr) auto; }
+}

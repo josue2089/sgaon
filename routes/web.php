@@ -34,6 +34,7 @@ use App\Http\Controllers\PrivateFileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ProgramLevelController;
 use App\Http\Controllers\ProgramLevelLessonController;
+use App\Http\Controllers\FinishedCourseController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScheduleTemplateController;
 use App\Http\Controllers\StudentController;
@@ -124,6 +125,8 @@ Route::middleware(['auth', 'campus.access'])->group(function () {
             ->name('courses.report.pdf');
         Route::get('/courses/{course}/next-level', [CourseNextLevelController::class, 'create'])->name('courses.next-level.create');
         Route::post('/courses/{course}/next-level', [CourseNextLevelController::class, 'store'])->name('courses.next-level.store');
+        Route::get('/courses/finished', [FinishedCourseController::class, 'index'])->name('courses.finished.index');
+        Route::post('/courses/{course}/finished', [FinishedCourseController::class, 'close'])->name('courses.finished.close');
         Route::resource('courses', CourseController::class);
         Route::resource('groups', GroupController::class)->except('show');
         Route::post('/enrollments/{enrollment}/withdraw', [EnrollmentChangeController::class, 'withdraw'])->name('enrollments.withdraw');

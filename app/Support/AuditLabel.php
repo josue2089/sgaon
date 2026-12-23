@@ -33,7 +33,7 @@ final class AuditLabel
         'course.update' => 'Editó un curso',
         'data.files_moved_private' => 'Movió archivos a almacenamiento privado',
         'data_health.reconcile_charges' => 'Concilió estados de cargos',
-        'enrollment.completed' => 'Completó la inscripción anterior',
+        'enrollment.completed' => 'Completó una inscripción',
         'enrollment.delete' => 'Eliminó una inscripción',
         'enrollment.portal_renewal' => 'Renovó la inscripción desde el portal',
         'enrollment.transfer' => 'Cambió de curso',
